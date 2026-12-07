@@ -1,26 +1,107 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/* ------------------------------------------------------------------
+   JCT + Stitch Industrial Studio Palette
+   Primary   : Turquoise Green #009E8E (hover #007A6E, tint #E6F7F5)
+   Accent    : Industrial Yellow #FACC15 (with Carbon Black #0A0A0A ink)
+   Canvas    : Pure White #FFFFFF, soft off-white cards #F4F6F6, #0A0A0A
+------------------------------------------------------------------- */
+@theme {
+  --color-brand: #009e8e;
+  --color-brand-hover: #007a6e;
+  --color-brand-tint: #e6f7f5;
+
+  --color-accent: #facc15;
+  --color-accent-ink: #0a0a0a;
+  --color-secondary: #a04013;
+
+  --color-canvas: #ffffff;
+  --color-card: #f4f6f6;
+  --color-surface-low: #f4f3f1;
+  --color-surface-container: #efeeec;
+  --color-ink: #0a0a0a;
+  --color-ink-muted: #404849;
+  --color-line: #bfc8c9;
+  --color-line-subtle: #e2e7e6;
+
+  --color-carbon: #0a0a0a;
+  --color-carbon-elevated: #1c1c1c;
+  --color-carbon-border: #2a2a2a;
+  --color-on-carbon-muted: #a3a3a3;
+
+  --color-studio-mint: #f2fbf9;
+  --color-studio-ivory: #fefce8;
+  --color-studio-grey: #f4f6f6;
+  --color-studio-carbon: #0a0a0a;
+  --color-roller-canvas: #f7f5f0;
+
+  --color-whatsapp: #15803d;
+  --color-success-container: #dcfce7;
+  --color-on-success-container: #14532d;
+
+  --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-arabic: var(--font-plex-arabic), var(--font-jakarta), sans-serif;
+  --font-mono: var(--font-space-mono), ui-monospace, monospace;
+
+  --ease-studio: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 88px;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-canvas);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Arabic typography when the page flips to RTL */
+html[dir="rtl"] body,
+html[dir="rtl"] h1,
+html[dir="rtl"] h2,
+html[dir="rtl"] h3,
+html[dir="rtl"] p,
+html[dir="rtl"] span,
+html[dir="rtl"] button,
+html[dir="rtl"] a,
+html[dir="rtl"] input {
+  font-family: var(--font-arabic);
+}
+html[dir="rtl"] .font-mono {
+  font-family: var(--font-space-mono), var(--font-plex-arabic), monospace;
+}
+
+::selection {
+  background: var(--color-brand);
+  color: var(--color-ink);
+}
+
+/* Soft elliptical studio drop shadows under 3D product renders */
+.studio-shadow {
+  background: radial-gradient(
+    ellipse at center,
+    rgba(10, 10, 10, 0.24) 0%,
+    rgba(10, 10, 10, 0.08) 46%,
+    rgba(10, 10, 10, 0) 72%
+  );
+}
+
+.studio-shadow-dark {
+  background: radial-gradient(
+    ellipse at center,
+    rgba(0, 158, 142, 0.28) 0%,
+    rgba(0, 158, 142, 0.06) 50%,
+    rgba(0, 0, 0, 0) 75%
+  );
+}
+
+/* 3D paint strip edge lighting & floor lift */
+.paint-strip-3d {
+  box-shadow:
+    inset 3px 0 6px rgba(255, 255, 255, 0.28),
+    inset -3px 0 8px rgba(0, 0, 0, 0.14),
+    0 18px 36px -12px rgba(10, 10, 10, 0.16);
 }

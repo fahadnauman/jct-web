@@ -18,10 +18,11 @@ export function Navbar({ onOpenProfile }: NavbarProps) {
       id="site-header"
       className="sticky top-0 z-40 w-full border-b border-line bg-white/95 backdrop-blur-md"
     >
+      <div className="h-0.5 w-full bg-[var(--theme-primary)] transition-colors duration-300" />
       <div className="mx-auto flex h-16 max-w-[1440px] items-center justify-between gap-2 px-5 lg:h-20 lg:gap-4 lg:px-8">
         {/* JCT Brand Logo */}
         <a href="#hero" className="flex shrink-0 items-center gap-2 lg:gap-2.5">
-          <div className="flex h-9 w-9 items-center justify-center rounded-md bg-carbon text-brand shadow-sm lg:h-10 lg:w-10">
+          <div className="flex h-9 w-9 items-center justify-center rounded-md bg-[var(--theme-logo-bg)] text-[var(--theme-logo-ink)] shadow-sm transition-colors duration-300 lg:h-10 lg:w-10">
             <Layers className="h-5 w-5 lg:h-[22px] lg:w-[22px]" aria-hidden />
           </div>
           <div className="flex flex-col">
@@ -41,26 +42,26 @@ export function Navbar({ onOpenProfile }: NavbarProps) {
         <nav aria-label="Primary Navigation" className="hidden items-center gap-8 lg:flex">
           <a
             href="#catalog"
-            className="text-sm font-semibold text-ink-muted transition-colors duration-150 hover:text-brand-hover"
+            className="text-sm font-semibold text-ink-muted transition-colors duration-150 hover:text-[var(--theme-primary)]"
           >
             {t.navCatalog}
           </a>
           <a
             href="#divisions"
-            className="text-sm font-semibold text-ink-muted transition-colors duration-150 hover:text-brand-hover"
+            className="text-sm font-semibold text-ink-muted transition-colors duration-150 hover:text-[var(--theme-primary)]"
           >
             {t.navBrands}
           </a>
           <a
             href="#branches"
-            className="text-sm font-semibold text-ink-muted transition-colors duration-150 hover:text-brand-hover"
+            className="text-sm font-semibold text-ink-muted transition-colors duration-150 hover:text-[var(--theme-primary)]"
           >
             {t.navBranches}
           </a>
           <button
             type="button"
             onClick={onOpenProfile}
-            className="text-sm font-semibold text-ink-muted transition-colors duration-150 hover:text-brand-hover"
+            className="text-sm font-semibold text-ink-muted transition-colors duration-150 hover:text-[var(--theme-primary)]"
           >
             {t.navProfile}
           </button>
@@ -83,7 +84,7 @@ export function Navbar({ onOpenProfile }: NavbarProps) {
                 animate={{ scale: 1, opacity: 1 }}
                 exit={{ scale: 0.5, opacity: 0 }}
                 transition={{ type: "spring", stiffness: 550, damping: 24 }}
-                className="absolute -top-1 -end-1 flex h-5 min-w-[20px] items-center justify-center rounded-full bg-accent px-1.5 font-mono text-[11px] font-bold tabular-nums text-accent-ink"
+                className="absolute -top-1 -end-1 flex h-5 min-w-[20px] items-center justify-center rounded-full bg-[var(--theme-badge-bg)] px-1.5 font-mono text-[11px] font-bold tabular-nums text-[var(--theme-badge-ink)] transition-colors duration-300"
               >
                 {totalCount}
               </motion.span>

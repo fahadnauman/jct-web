@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { IBM_Plex_Sans_Arabic, Plus_Jakarta_Sans, Space_Mono } from "next/font/google";
+import { BrandThemeProvider } from "@/components/providers/BrandThemeProvider";
 import { LanguageProvider } from "@/components/providers/LanguageProvider";
 import { RfqProvider } from "@/components/providers/RfqProvider";
 import "./globals.css";
@@ -38,7 +39,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     >
       <body className="flex min-h-full flex-col bg-canvas text-ink">
         <LanguageProvider>
-          <RfqProvider>{children}</RfqProvider>
+          <BrandThemeProvider>
+            <RfqProvider>{children}</RfqProvider>
+          </BrandThemeProvider>
         </LanguageProvider>
       </body>
     </html>

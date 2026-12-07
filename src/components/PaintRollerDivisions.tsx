@@ -1,261 +1,384 @@
 "use client";
 
-import {
-  motion,
-  useReducedMotion,
-  useScroll,
-  useSpring,
-  useTransform,
-  type MotionValue,
-} from "framer-motion";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { ArrowRight, Palette, ShieldCheck, Sparkles } from "lucide-react";
 import Image from "next/image";
-import { useRef } from "react";
+import { useState } from "react";
+import { useBrandTheme } from "@/components/providers/BrandThemeProvider";
 import { useLanguage } from "@/components/providers/LanguageProvider";
 import {
-  rollerDivisions,
+  fanDeckDivisions,
   type BrandFilter,
-  type RollerDivision,
+  type FanDeckDivision,
 } from "@/lib/data";
 
 type PaintRollerDivisionsProps = {
   onSelectBrand: (brand: BrandFilter) => void;
 };
 
-function PaintRollerSvg({ division }: { division: RollerDivision }) {
-  return (
-    <svg
-      viewBox="0 0 160 88"
-      fill="none"
-      xmlns="http://www.w3.org/2000/svg"
-      className="w-full drop-shadow-lg"
-      aria-hidden="true"
-    >
-      <rect
-        x="18"
-        y="8"
-        width="124"
-        height="36"
-        rx="8"
-        fill={division.rollerColor}
-        stroke={division.hasBorder ? "#E5E5E5" : undefined}
-        strokeWidth={division.hasBorder ? 2 : undefined}
-      />
-      {!division.hasBorder && (
-        <rect
-          x="18"
-          y="8"
-          width="124"
-          height="10"
-          rx="5"
-          fill={division.rollerHighlight}
-          opacity="0.65"
-        />
-      )}
-      <rect
-        x="18"
-        y="34"
-        width="124"
-        height="10"
-        rx="5"
-        fill={division.rollerShadow}
-        opacity={division.hasBorder ? "0.7" : "0.55"}
-      />
-      <path
-        d="M142 26H152V50H80V64"
-        stroke={division.wireColor}
-        strokeWidth="5"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-      <rect
-        x="70"
-        y="60"
-        width="20"
-        height="24"
-        rx="5"
-        fill={division.handleColor}
-      />
-    </svg>
-  );
-}
-
-function RollerStripColumn({
+function FanDeckBlade({
   division,
-  index,
-  smoothProgress,
+  idx,
+  selectedIdx,
+  hoveredIdx,
+  isRtl,
   reduceMotion,
-  onSelectBrand,
+  onHover,
+  onSelect,
 }: {
-  division: RollerDivision;
-  index: number;
-  smoothProgress: MotionValue<number>;
+  division: FanDeckDivision;
+  idx: number;
+  selectedIdx: number;
+  hoveredIdx: number | null;
+  isRtl: boolean;
   reduceMotion: boolean | null;
-  onSelectBrand: (brand: BrandFilter) => void;
+  onHover: (idx: number | null) => void;
+  onSelect: (division: FanDeckDivision) => void;
 }) {
   const { pick } = useLanguage();
+  const isSelected = idx === selectedIdx;
+  const isHovered = idx === hoveredIdx;
+  const dir = isRtl ? -1 : 1;
 
-  // Stagger each column's roll-down window within [0, 1]
-  const start = index * 0.08;
-  const end = Math.min(1, 0.72 + index * 0.08);
-
-  const revealPct = useTransform(smoothProgress, [start, end], [72, 0]);
-  const clipPath = useTransform(
-    revealPct,
-    (bottom) => `inset(0% 0% ${bottom}% 0% round 0px 0px 12px 12px)`,
-  );
-
-  // Roller rides down along the advancing bottom edge of the paint strip
-  const rollerY = useTransform(smoothProgress, [start, end], [-160, 0]);
-  const rollerScale = useTransform(smoothProgress, [start, end], [0.95, 1]);
+  // Fan the other 4 blades behind the active blade around the pivot rivet
+  const rel = idx - selectedIdx;
+  const rotateDeg = isSelected ? 0 : rel * 13 * dir;
+  const xOffset = isSelected ? 0 : rel * 32 * dir;
+  const yOffset = isSelected
+    ? -28
+    : Math.abs(rel) * 8 - (isHovered ? 12 : 0);
+  const scale = isSelected
+    ? 1.06
+    : Math.max(0.84, 0.94 - Math.abs(rel) * 0.025) + (isHovered ? 0.02 : 0);
+  const zIndex = isSelected ? 40 : (isHovered ? 35 : 30 - Math.abs(rel) * 4);
 
   return (
-    <div className="relative flex flex-col items-center pt-2 lg:pt-6">
-      <motion.div
-        style={{
-          backgroundColor: division.stripBg,
-          color: division.stripInk,
-          clipPath: reduceMotion ? undefined : clipPath,
-        }}
-        onClick={() => onSelectBrand(division.brandFilter)}
-        className={`paint-strip-3d flex min-h-[195px] w-full cursor-pointer flex-col justify-between gap-2 rounded-b-lg p-3 pt-4 lg:min-h-[380px] lg:cursor-default lg:gap-4 lg:rounded-b-xl lg:p-6 lg:pt-12 ${
-          division.hasBorder ? "border border-line" : ""
-        }`}
-      >
-        <div className="flex flex-col gap-1">
+    <motion.button
+      type="button"
+      onMouseEnter={() => onHover(idx)}
+      onMouseLeave={() => onHover(null)}
+      onFocus={() => onHover(idx)}
+      onBlur={() => onHover(null)}
+      onClick={() => onSelect(division)}
+      aria-pressed={isSelected}
+      aria-label={pick(division.title)}
+      animate={
+        reduceMotion
+          ? { scale: isSelected ? 1.04 : 0.96, opacity: 1 }
+          : {
+              rotate: rotateDeg,
+              x: xOffset,
+              y: yOffset,
+              scale,
+            }
+      }
+      transition={{ type: "spring", stiffness: 250, damping: 24 }}
+      style={{
+        originX: 0.5,
+        originY: 0.92,
+        zIndex,
+        backgroundColor: division.swatchHex,
+        color: division.inkHex,
+      }}
+      className={`absolute bottom-8 left-1/2 flex h-[345px] w-[198px] -translate-x-1/2 flex-col justify-between overflow-hidden rounded-2xl p-4 text-start shadow-[0_22px_42px_-16px_rgba(10,10,10,0.3)] transition-shadow duration-200 ${
+        division.hasBorder ? "border border-line" : ""
+      } ${
+        isSelected
+          ? "ring-2 ring-[var(--theme-primary)] ring-offset-2 ring-offset-[#F7F5F0]"
+          : ""
+      }`}
+    >
+      {/* Top 3-Tone Swatch Graduation Bars */}
+      <div className="flex flex-col gap-2">
+        <div className="grid grid-cols-3 gap-1">
+          {division.chipTones.map((tone) => (
+            <span
+              key={tone}
+              className="h-3 rounded-sm border border-black/10"
+              style={{ backgroundColor: tone }}
+            />
+          ))}
+        </div>
+
+        <div className="flex items-center justify-between gap-1 pt-1">
           <span
-            className="font-mono text-[11px] font-semibold lg:text-xs"
-            style={{
-              color: division.eyebrowColor ?? "inherit",
-              opacity: division.eyebrowColor ? 1 : 0.85,
-            }}
+            className="font-mono text-[10px] font-bold tracking-wider opacity-80"
             dir="ltr"
           >
-            <span className="lg:hidden">{division.compactCode}</span>
-            <span className="hidden lg:inline">{division.code}</span>
+            {division.code}
           </span>
-
-          <h3 className="text-base font-bold leading-snug lg:text-2xl">
-            <span className="lg:hidden">{pick(division.compactTitle)}</span>
-            <span className="hidden lg:inline">{pick(division.title)}</span>
-          </h3>
-
-          <p
-            className="hidden text-[13px] leading-5 lg:block"
-            style={{
-              color:
-                division.stripBg === "#0A0A0A"
-                  ? "#A3A3A3"
-                  : division.hasBorder
-                    ? "#404849"
-                    : "inherit",
-              opacity: division.stripBg === "#0A0A0A" || division.hasBorder ? 1 : 0.9,
-            }}
+          <span
+            className="font-mono text-[11px] font-bold"
+            style={{ color: division.accentHex }}
+            dir="ltr"
           >
-            {pick(division.desc)}
-          </p>
+            {division.slot}
+          </span>
         </div>
 
-        {/* Photorealistic Studio Pail / Drum Frame */}
-        <div
-          className={`flex h-16 items-center justify-center rounded-md p-1.5 lg:h-32 lg:rounded-lg lg:p-3 ${
-            division.hasBorder
-              ? "bg-surface-low"
-              : division.isPngAlpha
-                ? "bg-white"
-                : "bg-white/95"
-          }`}
-        >
-          <Image
-            src={division.img}
-            alt={pick(division.title)}
-            width={112}
-            height={112}
-            className={`h-14 w-14 object-contain lg:h-24 lg:w-24 ${
-              division.isPngAlpha ? "" : "mix-blend-multiply"
-            }`}
-          />
-        </div>
+        <h3 className="text-base font-extrabold leading-tight">
+          {pick(division.compactTitle)}
+        </h3>
+      </div>
 
-        {/* Desktop Filter CTA */}
-        <button
-          type="button"
-          onClick={(e) => {
-            e.stopPropagation();
-            onSelectBrand(division.brandFilter);
-          }}
-          className={`hidden w-full rounded-full px-4 py-2.5 text-xs font-semibold transition-opacity duration-150 hover:opacity-90 lg:block ${
-            division.buttonVariant === "turquoise"
-              ? "bg-brand text-ink"
-              : "bg-carbon text-white"
-          }`}
-        >
-          {pick(division.cta)}
-        </button>
-      </motion.div>
+      {/* Seamless Transparent Studio Pail */}
+      <div className="flex h-36 items-center justify-center">
+        <Image
+          src={division.img}
+          alt={pick(division.title)}
+          width={140}
+          height={140}
+          className="h-32 w-32 object-contain drop-shadow-[0_12px_16px_rgba(10,10,10,0.22)]"
+        />
+      </div>
 
-      {/* Studio-Shaded Paint Roller SVG */}
-      <motion.div
-        style={reduceMotion ? undefined : { y: rollerY, scale: rollerScale }}
-        className="pointer-events-none z-10 -mt-3 w-24 lg:-mt-6 lg:w-36"
-      >
-        <PaintRollerSvg division={division} />
-      </motion.div>
-    </div>
+      {/* Bottom Pivot Clearance Label */}
+      <div className="flex items-center justify-between border-t border-current/15 pb-4 pt-2 font-mono text-[10px] font-bold uppercase opacity-80">
+        <span>{division.brandFilter}</span>
+        <span>JCT</span>
+      </div>
+    </motion.button>
   );
 }
 
-export function PaintRollerDivisions({ onSelectBrand }: PaintRollerDivisionsProps) {
-  const { t } = useLanguage();
+export function PaintRollerDivisions({
+  onSelectBrand,
+}: PaintRollerDivisionsProps) {
+  const { t, pick, isRtl } = useLanguage();
+  const { themeId, setThemeId } = useBrandTheme();
   const reduceMotion = useReducedMotion();
-  const sectionRef = useRef<HTMLElement | null>(null);
 
-  const { scrollYProgress } = useScroll({
-    target: sectionRef,
-    offset: ["start end", "center center"],
-  });
+  const [hoveredIdx, setHoveredIdx] = useState<number | null>(null);
 
-  const smoothProgress = useSpring(scrollYProgress, {
-    stiffness: 110,
-    damping: 22,
-    mass: 0.5,
-  });
+  // Sync active blade directly with global brand theme
+  const matchedIdx = fanDeckDivisions.findIndex((d) => d.themeId === themeId);
+  const selectedIdx = matchedIdx >= 0 ? matchedIdx : 0;
+  const activeDivision = fanDeckDivisions[selectedIdx];
+
+  const handleSelectDivision = (division: FanDeckDivision) => {
+    setThemeId(division.themeId);
+  };
 
   return (
     <section
-      ref={sectionRef}
       id="divisions"
-      className="overflow-hidden border-y border-line bg-roller-canvas py-8 text-ink lg:py-24"
+      className="overflow-hidden border-y border-line-subtle bg-[#F7F5F0] py-12 text-ink lg:py-24"
     >
       <div className="mx-auto max-w-[1320px] px-5 lg:px-8">
-        <div className="mb-4 flex flex-col justify-between gap-4 md:flex-row md:items-end lg:mb-8">
-          <div className="flex flex-col gap-1 lg:gap-2">
-            <span className="font-mono text-xs font-semibold text-brand-hover">
-              <span className="lg:hidden">{t.rollerBadgeMobile}</span>
-              <span className="hidden lg:inline">{t.rollerBadge}</span>
+        {/* Section Header */}
+        <div className="mb-8 flex flex-col justify-between gap-4 md:flex-row md:items-end lg:mb-12">
+          <div className="flex max-w-2xl flex-col gap-2">
+            <span className="inline-flex w-fit items-center gap-1.5 font-mono text-xs font-bold tracking-wider text-brand-hover">
+              <Palette className="h-3.5 w-3.5" aria-hidden />
+              <span>{t.fanDeckBadge}</span>
             </span>
-            <h2 className="text-balance text-2xl font-bold tracking-tight text-ink md:text-4xl">
-              <span className="lg:hidden">{t.brandsHeadingMobile}</span>
-              <span className="hidden lg:inline">{t.brandsHeading}</span>
+            <h2 className="text-balance text-2xl font-extrabold tracking-tight text-ink md:text-4xl">
+              {t.fanDeckHeading}
             </h2>
+            <p className="text-[15px] leading-6 text-ink-muted">
+              {t.fanDeckSub}
+            </p>
           </div>
 
-          <p className="hidden max-w-md text-[15px] leading-6 text-ink-muted md:block">
-            {t.brandsSub}
-          </p>
+          <span className="hidden rounded-full border border-line bg-white px-4 py-2 font-mono text-xs font-semibold text-ink-muted lg:inline-flex">
+            {t.fanDeckHint}
+          </span>
         </div>
 
-        {/* 4 Vertical Paint Roller Strips */}
-        <div className="grid grid-cols-2 items-start gap-2 sm:gap-4 lg:grid-cols-4 lg:gap-6">
-          {rollerDivisions.map((division, idx) => (
-            <RollerStripColumn
-              key={division.id}
-              division={division}
-              index={idx}
-              smoothProgress={smoothProgress}
-              reduceMotion={reduceMotion}
-              onSelectBrand={onSelectBrand}
-            />
-          ))}
+        {/* Mobile Interactive 5-Chip Swatch Tabs */}
+        <div
+          role="tablist"
+          aria-label={t.fanDeckHeading}
+          className="mb-6 flex flex-wrap gap-2 lg:hidden"
+        >
+          {fanDeckDivisions.map((d, idx) => {
+            const active = idx === selectedIdx;
+            return (
+              <button
+                key={d.id}
+                type="button"
+                role="tab"
+                aria-selected={active}
+                onClick={() => handleSelectDivision(d)}
+                className={`inline-flex items-center gap-2 rounded-full border px-3.5 py-2 text-xs font-bold transition-all duration-150 ${
+                  active
+                    ? "border-transparent bg-[var(--theme-primary)] text-[var(--theme-on-primary)] shadow-sm"
+                    : "border-line bg-white text-ink"
+                }`}
+              >
+                <span
+                  className="h-3.5 w-3.5 rounded-full border border-black/15"
+                  style={{ backgroundColor: d.swatchHex }}
+                />
+                <span>{pick(d.compactTitle)}</span>
+              </button>
+            );
+          })}
+        </div>
+
+        <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-10">
+          {/* Desktop Physical Paint Chip Fan-Deck (7 cols) */}
+          <div className="hidden flex-col items-center lg:col-span-7 lg:flex">
+            <div className="relative h-[435px] w-full max-w-[620px]">
+              {fanDeckDivisions.map((division, idx) => (
+                <FanDeckBlade
+                  key={division.id}
+                  division={division}
+                  idx={idx}
+                  selectedIdx={selectedIdx}
+                  hoveredIdx={hoveredIdx}
+                  isRtl={isRtl}
+                  reduceMotion={reduceMotion}
+                  onHover={setHoveredIdx}
+                  onSelect={handleSelectDivision}
+                />
+              ))}
+
+              {/* Machined Metallic Pivot Rivet */}
+              <div
+                aria-hidden
+                className="pointer-events-none absolute bottom-10 left-1/2 z-50 flex h-8 w-8 -translate-x-1/2 items-center justify-center rounded-full border-2 border-white bg-carbon shadow-lg"
+              >
+                <span className="h-2.5 w-2.5 rounded-full bg-[var(--theme-primary)] transition-colors duration-300" />
+              </div>
+            </div>
+
+            {/* Numbered Brand Swatch Selector Pills */}
+            <div className="mt-2 flex flex-wrap items-center justify-center gap-2">
+              {fanDeckDivisions.map((d, idx) => {
+                const active = idx === selectedIdx;
+                return (
+                  <button
+                    key={d.id}
+                    type="button"
+                    onClick={() => handleSelectDivision(d)}
+                    className={`inline-flex items-center gap-2 rounded-full border px-3.5 py-1.5 font-mono text-xs font-bold transition-all duration-200 ${
+                      active
+                        ? "border-transparent bg-[var(--theme-primary)] text-[var(--theme-on-primary)] shadow-sm"
+                        : "border-line bg-white text-ink-muted hover:border-ink hover:text-ink"
+                    }`}
+                  >
+                    <span
+                      className="h-3 w-3 rounded-full border border-black/15"
+                      style={{ backgroundColor: d.swatchHex }}
+                    />
+                    <span dir="ltr">{d.slot}</span>
+                    <span className="font-sans">{pick(d.compactTitle)}</span>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
+          {/* Live Division Spec Sheet Panel (5 cols) */}
+          <div className="lg:col-span-5">
+            <AnimatePresence mode="wait">
+              <motion.article
+                key={activeDivision.id}
+                initial={{ opacity: 0, y: 12 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -12 }}
+                transition={{ duration: 0.22 }}
+                className="overflow-hidden rounded-3xl border border-line bg-white shadow-md"
+              >
+                {/* Swatch Color Accent Bar */}
+                <div
+                  className="h-2.5 w-full border-b border-black/5"
+                  style={{ backgroundColor: activeDivision.swatchHex }}
+                />
+
+                <div className="flex flex-col gap-5 p-6 lg:p-7">
+                  {/* Top Info + Seamless Product Cutout */}
+                  <div className="flex items-start justify-between gap-4">
+                    <div className="flex flex-col gap-1.5">
+                      <div className="flex flex-wrap items-center gap-2">
+                        <span
+                          className="font-mono text-xs font-bold text-brand-hover"
+                          dir="ltr"
+                        >
+                          {activeDivision.slot} • {activeDivision.code}
+                        </span>
+                        <span className="inline-flex items-center gap-1 rounded-full bg-[var(--theme-badge-bg)] px-2.5 py-0.5 font-mono text-[10px] font-bold text-[var(--theme-badge-ink)]">
+                          <Sparkles className="h-3 w-3" aria-hidden />
+                          {t.activeThemeBadge}
+                        </span>
+                      </div>
+
+                      <h3 className="text-2xl font-extrabold tracking-tight text-ink">
+                        {pick(activeDivision.title)}
+                      </h3>
+                    </div>
+
+                    <div className="flex h-20 w-20 shrink-0 items-center justify-center rounded-2xl bg-[var(--theme-tint)] p-2 transition-colors duration-300">
+                      <Image
+                        src={activeDivision.img}
+                        alt={pick(activeDivision.title)}
+                        width={80}
+                        height={80}
+                        className="h-full w-full object-contain drop-shadow-[0_8px_12px_rgba(10,10,10,0.16)]"
+                      />
+                    </div>
+                  </div>
+
+                  <p className="text-sm leading-6 text-ink-muted">
+                    {pick(activeDivision.desc)}
+                  </p>
+
+                  {/* Key Technical Specs */}
+                  <div className="flex flex-col gap-2">
+                    <span className="font-mono text-[11px] font-bold tracking-wider text-ink-muted">
+                      {t.keySpecsLabel}
+                    </span>
+                    <div className="flex flex-wrap gap-1.5">
+                      {activeDivision.keySpecs.map((spec) => (
+                        <span
+                          key={spec}
+                          className="inline-flex items-center gap-1 rounded-full bg-[var(--theme-tint)] px-3 py-1 font-mono text-[11px] font-bold text-ink"
+                          dir="ltr"
+                        >
+                          <ShieldCheck className="h-3 w-3 text-brand-hover" aria-hidden />
+                          {spec}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+
+                  {/* Authorized Brands & Product Lines */}
+                  <div className="flex flex-col gap-2">
+                    <span className="font-mono text-[11px] font-bold tracking-wider text-ink-muted">
+                      {t.authorizedLinesLabel}
+                    </span>
+                    <div className="flex flex-wrap gap-1.5">
+                      {activeDivision.authorizedBrands.map((brandName) => (
+                        <span
+                          key={brandName}
+                          className="rounded-lg border border-line-subtle bg-card px-2.5 py-1 text-xs font-semibold text-ink"
+                          dir="ltr"
+                        >
+                          {brandName}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+
+                  {/* Filter Catalog CTA */}
+                  <button
+                    type="button"
+                    onClick={() => onSelectBrand(activeDivision.brandFilter)}
+                    className="mt-1 inline-flex w-full items-center justify-center gap-2 rounded-full bg-[var(--theme-primary)] px-6 py-3.5 text-sm font-semibold text-[var(--theme-on-primary)] transition-colors duration-200 hover:bg-[var(--theme-primary-hover)]"
+                  >
+                    <span>
+                      {t.filterCatalogBtn} ({pick(activeDivision.compactTitle)})
+                    </span>
+                    <ArrowRight
+                      className="h-4 w-4 rtl:rotate-180"
+                      aria-hidden
+                    />
+                  </button>
+                </div>
+              </motion.article>
+            </AnimatePresence>
+          </div>
         </div>
       </div>
     </section>

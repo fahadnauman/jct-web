@@ -12,6 +12,7 @@ import {
 import { ArrowDown, ChevronLeft, ChevronRight, MapPin } from "lucide-react";
 import Image from "next/image";
 import { useCallback, useState } from "react";
+import { useBrandTheme } from "@/components/providers/BrandThemeProvider";
 import { useLanguage } from "@/components/providers/LanguageProvider";
 import { heroSlides, type BrandFilter } from "@/lib/data";
 
@@ -23,20 +24,27 @@ type HeroCarouselProps = {
 
 export function HeroCarousel({ onSelectBrand }: HeroCarouselProps) {
   const { t, pick, isRtl } = useLanguage();
+  const { themeId, theme, setThemeId } = useBrandTheme();
   const reduceMotion = useReducedMotion();
 
-  const [[index, direction], setSlide] = useState<[number, number]>([0, 1]);
+  const [direction, setDirection] = useState<number>(1);
   const count = heroSlides.length;
+
+  // Derive active slide directly from the global brand theme
+  const matchedIdx = heroSlides.findIndex((s) => s.themeId === themeId);
+  const index = matchedIdx >= 0 ? matchedIdx : 0;
   const slide = heroSlides[index];
 
   const go = useCallback(
     (delta: number) => {
-      setSlide(([prev]) => [(prev + delta + count) % count, delta]);
+      setDirection(delta);
+      const nextIdx = (index + delta + count) % count;
+      setThemeId(heroSlides[nextIdx].themeId);
     },
-    [count],
+    [index, count, setThemeId],
   );
 
-  // Subtle 3D hover tilt for the photorealistic studio pail
+  // Subtle 3D hover tilt for the transparent studio pail
   const mx = useMotionValue(0);
   const my = useMotionValue(0);
   const rotateY = useSpring(useTransform(mx, [-0.5, 0.5], [-10, 10]), {
@@ -66,10 +74,6 @@ export function HeroCarousel({ onSelectBrand }: HeroCarouselProps) {
     else if (swipe > 45) go(-1);
   };
 
-  const handleExplore = () => {
-    onSelectBrand(slide.brandFilter);
-  };
-
   const dirX = direction * (isRtl ? -1 : 1);
   const PrevIcon = isRtl ? ChevronRight : ChevronLeft;
   const NextIcon = isRtl ? ChevronLeft : ChevronRight;
@@ -88,24 +92,30 @@ export function HeroCarousel({ onSelectBrand }: HeroCarouselProps) {
       tabIndex={-1}
       className="relative w-full overflow-hidden px-5 pt-4 outline-none lg:px-0 lg:pt-0"
     >
-      <div className="flex flex-col overflow-hidden rounded-xl shadow-sm lg:min-h-[680px] lg:flex-row lg:rounded-none lg:shadow-none">
-        {/* Left 80% Studio Canvas (Desktop) / Top Studio Card (Mobile) */}
+      <div className="flex flex-col overflow-hidden rounded-xl shadow-sm lg:min-h-[640px] lg:flex-row lg:rounded-none lg:shadow-none">
+        {/* Left 80% Studio Canvas */}
         <motion.div
-          animate={{ backgroundColor: slide.canvasBg, color: slide.canvasInk }}
-          transition={{ duration: 0.4, ease: EASE }}
-          className="flex w-full flex-col justify-center px-6 py-6 lg:w-[80%] lg:px-16 lg:py-16"
+          animate={{ backgroundColor: theme.canvas, color: "#0A0A0A" }}
+          transition={{ duration: 0.45, ease: EASE }}
+          className="flex w-full flex-col justify-center px-6 py-8 lg:w-[80%] lg:px-16 lg:py-16"
         >
-          <div className="mx-auto grid w-full max-w-[1080px] grid-cols-1 items-center gap-6 lg:grid-cols-12 lg:gap-8">
-            {/* Mobile-first top badge (hidden on desktop where badge sits above H1) */}
+          <div className="mx-auto grid w-full max-w-[1080px] grid-cols-1 items-center gap-6 lg:grid-cols-12 lg:gap-10">
+            {/* Mobile-first top badge */}
             <div className="flex justify-center lg:hidden">
-              <div className="inline-flex items-center gap-2 rounded-full bg-accent px-4 py-1 text-accent-ink shadow-sm">
+              <div
+                className="inline-flex items-center gap-2 rounded-full px-4 py-1 shadow-sm transition-colors duration-300"
+                style={{
+                  backgroundColor: theme.badgeBg,
+                  color: theme.badgeInk,
+                }}
+              >
                 <span className="font-mono text-[11px] font-bold" dir="ltr">
                   {pick(slide.brandTagCompact)}
                 </span>
               </div>
             </div>
 
-            {/* Floating Photorealistic Studio Pail */}
+            {/* Big Floating Transparent-Cutout 3D Pail */}
             <div className="relative flex flex-col items-center justify-center lg:col-span-5">
               <motion.div
                 onPointerMove={handlePointerMove}
@@ -115,10 +125,14 @@ export function HeroCarousel({ onSelectBrand }: HeroCarouselProps) {
                 dragElastic={0.18}
                 onDragEnd={handleDragEnd}
                 style={{ perspective: 950 }}
-                className="relative flex h-44 w-44 cursor-grab touch-pan-y items-center justify-center active:cursor-grabbing sm:h-72 sm:w-72 lg:h-80 lg:w-80"
+                className="relative flex h-52 w-52 cursor-grab touch-pan-y items-center justify-center active:cursor-grabbing sm:h-72 sm:w-72 lg:h-96 lg:w-96"
               >
                 <motion.div
-                  style={reduceMotion ? undefined : { rotateX, rotateY, transformStyle: "preserve-3d" }}
+                  style={
+                    reduceMotion
+                      ? undefined
+                      : { rotateX, rotateY, transformStyle: "preserve-3d" }
+                  }
                   className="flex h-full w-full items-center justify-center"
                 >
                   <AnimatePresence mode="wait" custom={dirX}>
@@ -127,7 +141,7 @@ export function HeroCarousel({ onSelectBrand }: HeroCarouselProps) {
                       custom={dirX}
                       initial={{
                         opacity: 0,
-                        x: dirX * 36,
+                        x: dirX * 40,
                         rotate: -12,
                         scale: 0.94,
                       }}
@@ -139,12 +153,16 @@ export function HeroCarousel({ onSelectBrand }: HeroCarouselProps) {
                       }}
                       exit={{
                         opacity: 0,
-                        x: dirX * -36,
+                        x: dirX * -40,
                         rotate: 2,
                         scale: 0.94,
                       }}
                       transition={{ duration: 0.45, ease: EASE }}
-                      whileHover={reduceMotion ? undefined : { rotate: 0, y: -8, scale: 1.02 }}
+                      whileHover={
+                        reduceMotion
+                          ? undefined
+                          : { rotate: 0, y: -8, scale: 1.03 }
+                      }
                       className="flex h-full w-full items-center justify-center"
                     >
                       <motion.div
@@ -154,37 +172,35 @@ export function HeroCarousel({ onSelectBrand }: HeroCarouselProps) {
                           repeat: Infinity,
                           ease: "easeInOut",
                         }}
-                        className="flex h-4/5 w-4/5 items-center justify-center"
+                        className="flex h-[86%] w-[86%] items-center justify-center"
                       >
                         <Image
                           src={slide.img}
                           alt={pick(slide.title)}
-                          width={320}
-                          height={320}
+                          width={380}
+                          height={380}
                           priority
                           draggable={false}
-                          className={
-                            slide.isDark
-                              ? "h-full w-full select-none rounded-xl bg-white p-2.5 object-contain shadow-2xl lg:p-3"
-                              : "h-full w-full select-none object-contain mix-blend-multiply"
-                          }
+                          className="h-full w-full select-none object-contain drop-shadow-[0_24px_30px_rgba(10,10,10,0.22)]"
                         />
                       </motion.div>
                     </motion.div>
                   </AnimatePresence>
                 </motion.div>
 
-                <div
-                  className={`pointer-events-none absolute bottom-0 left-1/2 h-6 w-36 -translate-x-1/2 rounded-full lg:bottom-1 lg:h-10 lg:w-60 ${
-                    slide.isDark ? "studio-shadow-dark" : "studio-shadow"
-                  }`}
-                />
+                <div className="studio-shadow pointer-events-none absolute bottom-0 left-1/2 h-6 w-40 -translate-x-1/2 rounded-full lg:bottom-2 lg:h-10 lg:w-64" />
               </motion.div>
             </div>
 
-            {/* Studio Editorial Typography & JCT Taglines */}
+            {/* Clean Studio Editorial Typography & Dual Pill Buttons */}
             <div className="flex min-w-0 flex-col items-center gap-3 text-center lg:col-span-7 lg:items-start lg:gap-4 lg:text-start">
-              <div className="hidden items-center gap-2 rounded-full bg-accent px-4 py-1.5 text-accent-ink shadow-sm lg:inline-flex">
+              <div
+                className="hidden items-center gap-2 rounded-full px-4 py-1.5 shadow-sm transition-colors duration-300 lg:inline-flex"
+                style={{
+                  backgroundColor: theme.badgeBg,
+                  color: theme.badgeInk,
+                }}
+              >
                 <span className="font-mono text-xs font-semibold">
                   {pick(slide.brandTag)}
                 </span>
@@ -197,14 +213,14 @@ export function HeroCarousel({ onSelectBrand }: HeroCarouselProps) {
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: -12 }}
                   transition={{ duration: 0.35, ease: EASE }}
-                  className="w-full min-w-0 text-balance text-[28px] leading-[1.18] font-extrabold tracking-tight md:text-5xl lg:text-[64px] lg:leading-[70px] lg:tracking-[-1.5px]"
+                  className="w-full min-w-0 text-balance text-[28px] leading-[1.18] font-extrabold tracking-tight text-ink md:text-5xl lg:text-[62px] lg:leading-[68px] lg:tracking-[-1.5px]"
                 >
                   <span className="lg:hidden">{pick(slide.titleCompact)}</span>
                   <span className="hidden lg:inline">{pick(slide.title)}</span>
                 </motion.h1>
               </AnimatePresence>
 
-              <p className="text-balance text-base font-semibold text-brand-hover lg:text-xl lg:font-bold lg:text-brand">
+              <p className="text-balance text-base font-bold text-brand-hover lg:text-xl">
                 {t.heroMotto}
               </p>
 
@@ -215,27 +231,33 @@ export function HeroCarousel({ onSelectBrand }: HeroCarouselProps) {
                   animate={{ opacity: 0.85 }}
                   exit={{ opacity: 0 }}
                   transition={{ duration: 0.3 }}
-                  className="hidden max-w-prose text-pretty text-lg leading-7 lg:block"
+                  className="hidden max-w-prose text-pretty text-lg leading-7 text-ink-muted lg:block"
                 >
                   {pick(slide.sub)}
                 </motion.p>
               </AnimatePresence>
 
-              <div className="flex w-full items-center justify-center gap-2 pt-1 lg:w-auto lg:flex-wrap lg:justify-start lg:gap-4 lg:pt-2">
+              <div className="flex w-full items-center justify-center gap-2.5 pt-2 lg:w-auto lg:flex-wrap lg:justify-start lg:gap-4">
                 <a
                   href="#catalog"
-                  onClick={handleExplore}
-                  className="inline-flex flex-1 items-center justify-center gap-2 rounded-full bg-brand px-4 py-2.5 text-xs font-semibold text-accent-ink shadow-sm transition-opacity duration-150 hover:opacity-90 lg:flex-initial lg:px-8 lg:py-3.5 lg:text-sm"
+                  onClick={() => onSelectBrand(slide.brandFilter)}
+                  className="inline-flex flex-1 items-center justify-center gap-2 rounded-full bg-[var(--theme-primary)] px-5 py-3 text-xs font-semibold text-[var(--theme-on-primary)] shadow-sm transition-colors duration-200 hover:bg-[var(--theme-primary-hover)] lg:flex-initial lg:px-8 lg:py-3.5 lg:text-sm"
                 >
                   <span>{t.ctaCatalog}</span>
-                  <ArrowDown className="hidden h-[18px] w-[18px] lg:inline" aria-hidden />
+                  <ArrowDown
+                    className="hidden h-[18px] w-[18px] lg:inline"
+                    aria-hidden
+                  />
                 </a>
 
                 <a
                   href="#branches"
-                  className="inline-flex flex-1 items-center justify-center gap-2 rounded-full border border-line bg-white px-4 py-2.5 text-xs font-semibold text-ink transition-colors duration-150 hover:bg-surface-low lg:flex-initial lg:px-8 lg:py-3.5 lg:text-sm"
+                  className="inline-flex flex-1 items-center justify-center gap-2 rounded-full border border-line bg-white px-5 py-3 text-xs font-semibold text-ink transition-colors duration-150 hover:bg-surface-low lg:flex-initial lg:px-8 lg:py-3.5 lg:text-sm"
                 >
-                  <MapPin className="hidden h-[18px] w-[18px] lg:inline" aria-hidden />
+                  <MapPin
+                    className="hidden h-[18px] w-[18px] lg:inline"
+                    aria-hidden
+                  />
                   <span>{t.ctaBranches}</span>
                 </a>
               </div>
@@ -243,7 +265,7 @@ export function HeroCarousel({ onSelectBrand }: HeroCarouselProps) {
           </div>
         </motion.div>
 
-        {/* Right 20% Contrasting Split-Peek Strip (Desktop) / Bottom Strip (Mobile) */}
+        {/* Right 20% Contrasting Split-Peek Strip (Adapts to Active Brand Theme) */}
         <motion.div
           role="button"
           tabIndex={0}
@@ -255,9 +277,9 @@ export function HeroCarousel({ onSelectBrand }: HeroCarouselProps) {
               go(1);
             }
           }}
-          animate={{ backgroundColor: slide.peekBg, color: slide.peekInk }}
-          transition={{ duration: 0.4, ease: EASE }}
-          className="group flex w-full cursor-pointer items-center justify-between gap-2 overflow-hidden px-4 py-3 lg:min-h-[680px] lg:w-[20%] lg:flex-col lg:p-6"
+          animate={{ backgroundColor: theme.peekBg, color: theme.peekInk }}
+          transition={{ duration: 0.45, ease: EASE }}
+          className="group flex w-full cursor-pointer items-center justify-between gap-2 overflow-hidden px-4 py-3 lg:min-h-[640px] lg:w-[20%] lg:flex-col lg:p-6"
         >
           {/* Desktop header label */}
           <div className="hidden flex-col gap-1 self-start lg:flex">
@@ -269,47 +291,47 @@ export function HeroCarousel({ onSelectBrand }: HeroCarouselProps) {
             </span>
           </div>
 
-          {/* Mobile left cluster: peeking thumbnail + NEXT UP */}
-          <div className="flex min-w-0 items-center gap-2 lg:hidden">
-            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-md bg-white p-1">
+          {/* Mobile left cluster */}
+          <div className="flex min-w-0 items-center gap-2.5 lg:hidden">
+            <div className="flex h-11 w-11 shrink-0 items-center justify-center">
               <Image
                 src={slide.peekImg}
                 alt={pick(slide.peekName)}
-                width={40}
-                height={40}
-                className="h-full w-full object-contain mix-blend-multiply"
+                width={44}
+                height={44}
+                className="h-full w-full object-contain drop-shadow-[0_6px_10px_rgba(0,0,0,0.28)]"
               />
             </div>
             <div className="flex min-w-0 flex-col">
-              <span className="font-mono text-[11px] opacity-80">{t.peekNext}</span>
+              <span className="font-mono text-[11px] opacity-80">
+                {t.peekNext}
+              </span>
               <span className="truncate text-sm font-semibold">
                 {pick(slide.peekName)}
               </span>
             </div>
           </div>
 
-          {/* Desktop Peeking Pail Card */}
-          <div className="relative hidden h-44 w-44 transition-transform duration-400 ease-studio ltr:lg:translate-x-8 rtl:lg:-translate-x-8 group-hover:ltr:lg:translate-x-3 group-hover:rtl:lg:-translate-x-3 lg:block">
-            <div className="flex h-full w-full items-center justify-center rounded-xl bg-white p-2 shadow-xl">
-              <AnimatePresence mode="wait">
-                <motion.div
-                  key={`peek-${slide.id}`}
-                  initial={{ opacity: 0, scale: 0.92 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  exit={{ opacity: 0, scale: 0.92 }}
-                  transition={{ duration: 0.25 }}
-                  className="h-full w-full"
-                >
-                  <Image
-                    src={slide.peekImg}
-                    alt={pick(slide.peekName)}
-                    width={160}
-                    height={160}
-                    className="h-full w-full -rotate-6 object-contain mix-blend-multiply"
-                  />
-                </motion.div>
-              </AnimatePresence>
-            </div>
+          {/* Desktop Seamless Peeking Pail */}
+          <div className="relative hidden h-48 w-48 transition-transform duration-400 ease-studio ltr:lg:translate-x-10 rtl:lg:-translate-x-10 group-hover:ltr:lg:translate-x-4 group-hover:rtl:lg:-translate-x-4 lg:block">
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={`peek-${slide.id}`}
+                initial={{ opacity: 0, scale: 0.92 }}
+                animate={{ opacity: 1, scale: 1 }}
+                exit={{ opacity: 0, scale: 0.92 }}
+                transition={{ duration: 0.25 }}
+                className="flex h-full w-full items-center justify-center"
+              >
+                <Image
+                  src={slide.peekImg}
+                  alt={pick(slide.peekName)}
+                  width={192}
+                  height={192}
+                  className="h-full w-full -rotate-6 object-contain drop-shadow-[0_22px_26px_rgba(0,0,0,0.34)]"
+                />
+              </motion.div>
+            </AnimatePresence>
           </div>
 
           {/* Controls & Counter */}

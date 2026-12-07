@@ -23,7 +23,7 @@ export function MobileStickyRfqBar() {
       <button
         type="button"
         onClick={open}
-        className="shrink-0 rounded-full bg-brand px-4 py-2.5 text-xs font-semibold text-accent-ink transition-opacity hover:opacity-90"
+        className="shrink-0 rounded-full bg-[var(--theme-primary)] px-4 py-2.5 text-xs font-semibold text-[var(--theme-on-primary)] transition-colors duration-300 hover:bg-[var(--theme-primary-hover)]"
       >
         {t.reviewRfqBtn}
       </button>

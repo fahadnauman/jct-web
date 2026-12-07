@@ -18,6 +18,8 @@ export type RfqLineItem = {
   qty: number;
 };
 
+export type RfqAddInput = Pick<CatalogProduct, "id" | "brand" | "pack" | "name">;
+
 type RfqContextValue = {
   items: RfqLineItem[];
   totalCount: number;
@@ -26,7 +28,7 @@ type RfqContextValue = {
   isOpen: boolean;
   open: () => void;
   close: () => void;
-  addItem: (product: CatalogProduct, openDrawer?: boolean) => void;
+  addItem: (product: RfqAddInput, openDrawer?: boolean) => void;
   updateQty: (id: string, delta: number) => void;
   removeItem: (id: string) => void;
 };
@@ -41,7 +43,7 @@ export function RfqProvider({ children }: { children: React.ReactNode }) {
   const open = useCallback(() => setIsOpen(true), []);
   const close = useCallback(() => setIsOpen(false), []);
 
-  const addItem = useCallback((product: CatalogProduct, openDrawer = true) => {
+  const addItem = useCallback((product: RfqAddInput, openDrawer = true) => {
     setItems((prev) => {
       const existing = prev.find((i) => i.id === product.id);
       if (existing) {

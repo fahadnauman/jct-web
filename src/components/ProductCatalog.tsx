@@ -3,6 +3,7 @@
 import { motion } from "framer-motion";
 import { FileSpreadsheet, ShoppingCart } from "lucide-react";
 import Image from "next/image";
+import { useBrandTheme, type BrandThemeId } from "@/components/providers/BrandThemeProvider";
 import { useLanguage } from "@/components/providers/LanguageProvider";
 import { useRfq } from "@/components/providers/RfqProvider";
 import {
@@ -25,7 +26,22 @@ export function ProductCatalog({
   onCatChange,
 }: ProductCatalogProps) {
   const { t, pick } = useLanguage();
+  const { setThemeId } = useBrandTheme();
   const { totalCount, open: openRfq, addItem } = useRfq();
+
+  const brandToTheme: Partial<Record<BrandFilter, BrandThemeId>> = {
+    Jotun: "jotun",
+    Hempel: "hempel",
+    Sigma: "sigma",
+    Chemicals: "chemicals",
+    Hardware: "hardware",
+  };
+
+  const handleBrandClick = (brand: BrandFilter) => {
+    onBrandChange(brand);
+    const mappedTheme = brandToTheme[brand];
+    if (mappedTheme) setThemeId(mappedTheme);
+  };
 
   const brandChips: { value: BrandFilter; label: string }[] = [
     { value: "All", label: t.filterAll },
@@ -72,7 +88,7 @@ export function ProductCatalog({
           >
             <FileSpreadsheet className="h-[18px] w-[18px]" aria-hidden />
             <span>{t.viewRfqBtn}</span>
-            <span className="rounded-full bg-accent px-2 py-0.5 font-mono text-xs font-bold tabular-nums text-accent-ink">
+            <span className="rounded-full bg-[var(--theme-badge-bg)] px-2 py-0.5 font-mono text-xs font-bold tabular-nums text-[var(--theme-badge-ink)] transition-colors duration-300">
               {totalCount}
             </span>
           </button>
@@ -94,11 +110,11 @@ export function ProductCatalog({
                 <button
                   key={chip.value}
                   type="button"
-                  onClick={() => onBrandChange(chip.value)}
+                  onClick={() => handleBrandClick(chip.value)}
                   aria-pressed={active}
-                  className={`rounded-full px-3 py-1.5 text-xs font-semibold transition-colors duration-150 lg:px-4 lg:py-2 ${
+                  className={`rounded-full px-3 py-1.5 text-xs font-semibold transition-colors duration-200 lg:px-4 lg:py-2 ${
                     active
-                      ? "bg-brand-hover text-white"
+                      ? "bg-[var(--theme-primary)] text-[var(--theme-on-primary)] shadow-xs"
                       : "border border-line bg-surface-low text-ink hover:bg-surface-container"
                   }`}
                 >
@@ -154,20 +170,20 @@ export function ProductCatalog({
                 className="flex flex-col justify-between gap-2 rounded-xl border border-line bg-surface-low p-3 lg:gap-4 lg:rounded-2xl lg:p-6"
               >
                 <div className="flex flex-col gap-2 lg:gap-4">
-                  <div className="flex h-24 items-center justify-center rounded-md bg-white p-2 lg:h-44 lg:rounded-xl lg:p-4">
+                  <div className="flex h-28 items-center justify-center rounded-md bg-white p-2 lg:h-44 lg:rounded-xl lg:p-4">
                     <Image
                       src={p.img}
                       alt={pick(p.name)}
                       width={160}
                       height={160}
-                      className="h-20 w-20 object-contain mix-blend-multiply lg:h-36 lg:w-36"
+                      className="h-24 w-24 object-contain drop-shadow-[0_10px_14px_rgba(10,10,10,0.12)] lg:h-36 lg:w-36"
                     />
                   </div>
 
                   <header className="flex flex-col gap-0.5 lg:gap-1">
                     <div className="flex items-center justify-between gap-2">
                       <span
-                        className="hidden font-mono text-xs font-semibold text-brand-hover lg:inline"
+                        className="hidden font-mono text-xs font-semibold text-ink-muted lg:inline"
                         dir="ltr"
                       >
                         {p.brand.toUpperCase()}
@@ -203,7 +219,7 @@ export function ProductCatalog({
                   <button
                     type="button"
                     onClick={() => addItem(p, false)}
-                    className="w-full rounded-full bg-brand-hover py-2 text-xs font-semibold text-white transition-colors duration-150 hover:bg-brand lg:hidden"
+                    className="w-full rounded-full bg-[var(--theme-primary)] py-2 text-xs font-semibold text-[var(--theme-on-primary)] transition-colors duration-200 hover:bg-[var(--theme-primary-hover)] lg:hidden"
                   >
                     {t.quotePill}
                   </button>
@@ -212,7 +228,7 @@ export function ProductCatalog({
                   <button
                     type="button"
                     onClick={() => addItem(p, true)}
-                    className="hidden w-full items-center justify-center gap-2 rounded-full bg-brand-hover px-4 py-2.5 text-sm font-semibold text-white transition-colors duration-150 hover:bg-brand hover:text-accent-ink lg:inline-flex"
+                    className="hidden w-full items-center justify-center gap-2 rounded-full bg-[var(--theme-primary)] px-4 py-2.5 text-sm font-semibold text-[var(--theme-on-primary)] transition-colors duration-200 hover:bg-[var(--theme-primary-hover)] lg:inline-flex"
                   >
                     <ShoppingCart className="h-[18px] w-[18px]" aria-hidden />
                     <span>{t.addToQuote}</span>

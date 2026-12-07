@@ -1,3 +1,4 @@
+import type { BrandThemeId } from "@/components/providers/BrandThemeProvider";
 import type { Bilingual } from "@/lib/i18n";
 
 export type BrandFilter =
@@ -17,6 +18,7 @@ export type CategoryFilter =
 
 export type HeroSlide = {
   id: string;
+  themeId: BrandThemeId;
   brandFilter: Exclude<BrandFilter, "All">;
   brandTag: Bilingual;
   brandTagCompact: Bilingual;
@@ -24,11 +26,6 @@ export type HeroSlide = {
   titleCompact: Bilingual;
   sub: Bilingual;
   img: string;
-  canvasBg: string;
-  canvasInk: string;
-  peekBg: string;
-  peekInk: string;
-  isDark: boolean;
   peekName: Bilingual;
   peekImg: string;
 };
@@ -36,6 +33,7 @@ export type HeroSlide = {
 export const heroSlides: HeroSlide[] = [
   {
     id: "jotun",
+    themeId: "jotun",
     brandFilter: "Jotun",
     brandTag: {
       en: "JOTUN PROTECTIVE • ISO 12944 C5-M",
@@ -58,16 +56,12 @@ export const heroSlides: HeroSlide[] = [
       ar: "موزع معتمد لدهانات جوتن وهمبل وسيجما والكيماويات الإنشائية في المنطقة الشرقية.",
     },
     img: "/images/jotun-pail.png",
-    canvasBg: "#F2FBF9",
-    canvasInk: "#0A0A0A",
-    peekBg: "#009E8E",
-    peekInk: "#0A0A0A",
-    isDark: false,
     peekName: { en: "Hempel Marine", ar: "همبل البحرية" },
     peekImg: "/images/hempel-drum.png",
   },
   {
     id: "hempel",
+    themeId: "hempel",
     brandFilter: "Hempel",
     brandTag: {
       en: "HEMPEL MARINE • HEMPADUR 200L",
@@ -90,24 +84,20 @@ export const heroSlides: HeroSlide[] = [
       ar: "إيبوكسي عالي التحمل ودهانات بحرية متوفرة في فرع شركة جبل هب بالجبيل.",
     },
     img: "/images/hempel-drum.png",
-    canvasBg: "#FEFCE8",
-    canvasInk: "#0A0A0A",
-    peekBg: "#0A0A0A",
-    peekInk: "#FFFFFF",
-    isDark: false,
     peekName: { en: "Sigma Industrial", ar: "سيجما الصناعية" },
     peekImg: "/images/sigma-strip.png",
   },
   {
     id: "sigma",
+    themeId: "sigma",
     brandFilter: "Sigma",
     brandTag: {
-      en: "SIGMA COATINGS • SIGMACOVER 456",
-      ar: "دهانات سيجما • سيجما كوفر ٤٥٦",
+      en: "SIGMA INDUSTRIAL • SIGMACOVER 456",
+      ar: "سيجما الصناعية • سيجما كوفر ٤٥٦",
     },
     brandTagCompact: {
-      en: "SIGMA COATINGS • 456 EPOXY",
-      ar: "دهانات سيجما • ٤٥٦ إيبوكسي",
+      en: "SIGMA INDUSTRIAL • 456 EPOXY",
+      ar: "سيجما الصناعية • ٤٥٦ إيبوكسي",
     },
     title: {
       en: "Precision Tank Linings & Petrochemical Epoxy",
@@ -122,19 +112,18 @@ export const heroSlides: HeroSlide[] = [
       ar: "أنظمة طلاء مقاومة للكيماويات والحرارة العالية لمصانع المنطقة الشرقية.",
     },
     img: "/images/sigma-strip.png",
-    canvasBg: "#F4F6F6",
-    canvasInk: "#0A0A0A",
-    peekBg: "#FACC15",
-    peekInk: "#0A0A0A",
-    isDark: false,
-    peekName: { en: "Waterproofing", ar: "العزل المائي" },
+    peekName: {
+      en: "Waterproofing & Chemicals",
+      ar: "العزل المائي والكيماويات",
+    },
     peekImg: "/images/waterproofing-chem.png",
   },
   {
     id: "chemicals",
+    themeId: "chemicals",
     brandFilter: "Chemicals",
     brandTag: {
-      en: "WATERPROOFING • BITUMAT & IZOMAKS",
+      en: "WATERPROOFING & CHEMICALS • BITUMAT",
       ar: "العزل والكيماويات • بيتومات وإيزوماكس",
     },
     brandTagCompact: {
@@ -154,131 +143,165 @@ export const heroSlides: HeroSlide[] = [
       ar: "لفائف بيتومات، إيزوماكس، دلمون، ساندفيكس D41، فيفيكول، باتكس و WD-40.",
     },
     img: "/images/waterproofing-chem.png",
-    canvasBg: "#0A0A0A",
-    canvasInk: "#FFFFFF",
-    peekBg: "#009E8E",
-    peekInk: "#0A0A0A",
-    isDark: true,
     peekName: { en: "Jotun Protective", ar: "جوتن للحماية" },
     peekImg: "/images/jotun-pail.png",
   },
 ];
 
-export type RollerDivision = {
+export type FanDeckDivision = {
   id: string;
+  themeId: BrandThemeId;
+  slot: string;
   code: string;
-  compactCode: string;
   brandFilter: Exclude<BrandFilter, "All">;
   title: Bilingual;
   compactTitle: Bilingual;
   desc: Bilingual;
-  cta: Bilingual;
-  img: string;
-  isPngAlpha?: boolean;
-  stripBg: string;
-  stripInk: string;
-  eyebrowColor?: string;
+  swatchHex: string;
+  inkHex: string;
+  accentHex: string;
   hasBorder?: boolean;
-  buttonVariant: "dark" | "turquoise";
-  rollerColor: string;
-  rollerHighlight: string;
-  rollerShadow: string;
-  handleColor: string;
-  wireColor: string;
+  chipTones: [string, string, string];
+  keySpecs: string[];
+  authorizedBrands: string[];
+  img: string;
 };
 
-export const rollerDivisions: RollerDivision[] = [
+export const fanDeckDivisions: FanDeckDivision[] = [
   {
     id: "jotun",
-    code: "01 • MULTICOLOR CENTRE",
-    compactCode: "01 • JOTUN",
+    themeId: "jotun",
+    slot: "01",
+    code: "JCT-01-TRQ",
     brandFilter: "Jotun",
     title: { en: "Jotun Paints", ar: "دهانات جوتن" },
-    compactTitle: { en: "Jotun Paints", ar: "دهانات جوتن" },
+    compactTitle: { en: "Jotun", ar: "جوتن" },
     desc: {
-      en: "Protective epoxy primers, intumescent fireproofing, and Fenomastic architectural tinting.",
-      ar: "أساسات إيبوكسي وقائية، دهانات مقاومة للحريق، ومركز تلوين فينوماستيك.",
+      en: "Protective epoxy primers, intumescent fireproofing, and architectural Fenomastic & Jotashield tinting across Jubail & Dammam.",
+      ar: "أساسات إيبوكسي وقائية، دهانات مقاومة للحريق، ومركز تلوين فينوماستيك وجوتاشيلد في الجبيل والدمام.",
     },
-    cta: { en: "Filter Jotun Catalog", ar: "تصفية جوتن" },
+    swatchHex: "#009E8E",
+    inkHex: "#0A0A0A",
+    accentHex: "#0A0A0A",
+    chipTones: ["#006B60", "#009E8E", "#E6F7F5"],
+    keySpecs: ["ISO 12944 C5-M", "MultiColor Centre", "Fireproofing & Epoxy"],
+    authorizedBrands: [
+      "Jotamastic 90",
+      "Fenomastic Lux",
+      "Jotashield",
+      "Hardtop XP",
+    ],
     img: "/images/jotun-pail.png",
-    stripBg: "#009E8E",
-    stripInk: "#0A0A0A",
-    buttonVariant: "dark",
-    rollerColor: "#009E8E",
-    rollerHighlight: "#33B5A7",
-    rollerShadow: "#006B60",
-    handleColor: "#0A0A0A",
-    wireColor: "#52525B",
   },
   {
     id: "hempel",
-    code: "02 • JABAL HUB TRADING",
-    compactCode: "02 • HEMPEL",
+    themeId: "hempel",
+    slot: "02",
+    code: "JCT-02-YLW",
     brandFilter: "Hempel",
     title: { en: "Hempel Coatings", ar: "دهانات همبل" },
-    compactTitle: { en: "Hempel Marine", ar: "همبل البحرية" },
+    compactTitle: { en: "Hempel", ar: "همبل" },
     desc: {
-      en: "Marine hull antifouling, offshore splash-zone systems, and Hempadur epoxies.",
-      ar: "طلاءات بحرية ومنصات نفطية وإيبوكسي هيمبادور عالي السماكة.",
+      en: "Marine hull antifouling, offshore splash-zone systems, and high-build Hempadur epoxies stocked at Jabal Hub Trading Co.",
+      ar: "طلاءات بحرية مضادة للحشف، أنظمة المنصات النفطية، وإيبوكسي هيمبادور عالي السماكة في شركة جبل هب.",
     },
-    cta: { en: "Filter Hempel Catalog", ar: "تصفية همبل" },
+    swatchHex: "#FACC15",
+    inkHex: "#0A0A0A",
+    accentHex: "#0A0A0A",
+    chipTones: ["#CA8A04", "#FACC15", "#FEF9C3"],
+    keySpecs: ["NORSOK M-501", "Offshore Splash-Zone", "20L & 200L Drums"],
+    authorizedBrands: [
+      "Hempadur 45880",
+      "Hempaguard",
+      "Hempathane",
+      "Jabal Hub Stock",
+    ],
     img: "/images/hempel-drum.png",
-    stripBg: "#FACC15",
-    stripInk: "#0A0A0A",
-    buttonVariant: "dark",
-    rollerColor: "#FACC15",
-    rollerHighlight: "#FDE047",
-    rollerShadow: "#CA8A04",
-    handleColor: "#0A0A0A",
-    wireColor: "#52525B",
   },
   {
     id: "sigma",
-    code: "03 • PPG / SIGMA",
-    compactCode: "03 • SIGMA",
+    themeId: "sigma",
+    slot: "03",
+    code: "JCT-03-CRB",
     brandFilter: "Sigma",
     title: { en: "Sigma Paints", ar: "دهانات سيجما" },
-    compactTitle: { en: "Sigma Paints", ar: "دهانات سيجما" },
+    compactTitle: { en: "Sigma", ar: "سيجما" },
     desc: {
-      en: "Petrochemical tank linings, Sigmacover epoxies, and heat-resistant finishes.",
-      ar: "بطانات خزانات البتروكيماويات وإيبوكسي مقاوم للحرارة.",
+      en: "Petrochemical tank linings, Sigmacover epoxies, and heat-resistant industrial coatings engineered for process plants.",
+      ar: "بطانات خزانات البتروكيماويات، إيبوكسي سيجما كوفر، وطلاءات مقاومة للحرارة العالية للمصانع.",
     },
-    cta: { en: "Filter Sigma Catalog", ar: "تصفية سيجما" },
+    swatchHex: "#0A0A0A",
+    inkHex: "#FFFFFF",
+    accentHex: "#009E8E",
+    chipTones: ["#0A0A0A", "#262626", "#009E8E"],
+    keySpecs: ["ASTM D4541", "Tank Linings", "Up to 600°C Heat-Resist"],
+    authorizedBrands: [
+      "SigmaCover 456",
+      "SigmaGuard CSF",
+      "SigmaTherm",
+      "PPG Industrial",
+    ],
     img: "/images/sigma-strip.png",
-    isPngAlpha: true,
-    stripBg: "#0A0A0A",
-    stripInk: "#FFFFFF",
-    eyebrowColor: "#FACC15",
-    buttonVariant: "turquoise",
-    rollerColor: "#171717",
-    rollerHighlight: "#404040",
-    rollerShadow: "#000000",
-    handleColor: "#009E8E",
-    wireColor: "#71717A",
   },
   {
     id: "chemicals",
-    code: "04 • CHEM & HARDWARE",
-    compactCode: "04 • CHEM",
+    themeId: "chemicals",
+    slot: "04",
+    code: "JCT-04-WHT",
     brandFilter: "Chemicals",
-    title: { en: "Waterproofing & Hardware", ar: "الكيماويات والعدد" },
-    compactTitle: { en: "Chem & Tools", ar: "كيماويات وعدد" },
-    desc: {
-      en: "Bitumat, Izomaks, Delmon, Sandfix D41, Fevicol, Pattex, WD-40 & pro hardware.",
-      ar: "بيتومات، إيزوماكس، دلمون، ساندفيكس D41، فيفيكول، باتكس و WD-40.",
+    title: {
+      en: "Waterproofing & Chemicals",
+      ar: "العزل المائي والكيماويات",
     },
-    cta: { en: "Filter Chem & Tools", ar: "تصفية الكيماويات" },
+    compactTitle: { en: "Chemicals", ar: "الكيماويات" },
+    desc: {
+      en: "Complete waterproofing membranes, elastomeric roof coatings, concrete primers, industrial adhesives, and maintenance sprays.",
+      ar: "لفائف عزل مائي، طلاءات أسطح مطاطية، مواد تأسيس خرسانية، لواصق صناعية وبخاخات صيانة.",
+    },
+    swatchHex: "#0F5257",
+    inkHex: "#FFFFFF",
+    accentHex: "#FACC15",
+    chipTones: ["#0A3B3F", "#0F5257", "#FACC15"],
+    keySpecs: ["4mm APP Membranes", "UV Roof Coatings", "Industrial Adhesives"],
+    authorizedBrands: [
+      "Bitumat",
+      "Izomaks",
+      "Delmon",
+      "Sandfix D41",
+      "Fevicol",
+      "Pattex",
+      "WD-40",
+    ],
     img: "/images/waterproofing-chem.png",
-    stripBg: "#FFFFFF",
-    stripInk: "#0A0A0A",
-    eyebrowColor: "#007A6E",
+  },
+  {
+    id: "hardware",
+    themeId: "hardware",
+    slot: "05",
+    code: "JCT-05-IND",
+    brandFilter: "Hardware",
+    title: {
+      en: "Hardware & Supplies",
+      ar: "العدد والمستلزمات الصناعية",
+    },
+    compactTitle: { en: "Hardware", ar: "العدد الصناعية" },
+    desc: {
+      en: "Heavy-duty rollers, airless spray tips, abrasives, masking tapes, and contractor PPE ready for same-day site dispatch.",
+      ar: "رولات دهان احترافية، فوهات رش، مواد صنفرة، أشرطة تغطية ومعدات السلامة للمقاولين جاهزة للتوريد.",
+    },
+    swatchHex: "#F4F6F6",
+    inkHex: "#0A0A0A",
+    accentHex: "#0A0A0A",
     hasBorder: true,
-    buttonVariant: "dark",
-    rollerColor: "#FFFFFF",
-    rollerHighlight: "#FFFFFF",
-    rollerShadow: "#E5E5E5",
-    handleColor: "#0A0A0A",
-    wireColor: "#52525B",
+    chipTones: ["#0A0A0A", "#FACC15", "#D1D5DB"],
+    keySpecs: ["Airless Spray Gear", "Heavy-Duty Rollers", "Contractor PPE"],
+    authorizedBrands: [
+      "Pro Rollers",
+      "Airless Spray Tips",
+      "Abrasives & Tape",
+      "Safety PPE",
+    ],
+    img: "/images/hardware-supplies.png",
   },
 ];
 
@@ -384,51 +407,26 @@ export const products: CatalogProduct[] = [
   },
 ];
 
-export type BranchAura = {
-  primary: string;
-  secondary: string;
-  glowRgba: string;
-  badgeBg: string;
-  badgeInk: string;
-  barColor: string;
-};
-
-export type BranchSpec = {
-  label: Bilingual;
-  value: number;
-  note: Bilingual;
-};
+export type BranchCity = "all" | "jubail" | "dammam";
 
 export type Branch = {
   id: string;
-  slotCode: string;
-  rosterTitle: Bilingual;
-  rosterSubtitle: Bilingual;
-  specialty: Bilingual;
+  city: "jubail" | "dammam" | "eastern";
+  cityLabel: Bilingual;
   name: Bilingual;
   compactName: Bilingual;
   street: Bilingual;
   phone: string;
+  phoneDisplay: string;
   wa: string;
   mapUrl: string;
-  img: string;
-  aura: BranchAura;
-  specs: BranchSpec[];
 };
 
 export const branches: Branch[] = [
   {
     id: "jubail-main",
-    slotCode: "01",
-    rosterTitle: { en: "JUBAIL MAIN", ar: "الجبيل الرئيسي" },
-    rosterSubtitle: {
-      en: "Hardware & Jotun MultiColor Centre",
-      ar: "العدد ومركز جوتن متعدد الألوان",
-    },
-    specialty: {
-      en: "JOTUN MULTICOLOR • HARDWARE HUB",
-      ar: "مركز جوتن متعدد الألوان • العدد الصناعية",
-    },
+    city: "jubail",
+    cityLabel: { en: "AL-JUBAIL", ar: "الجبيل" },
     name: {
       en: "Jubail Main — Hardware & Jotun MultiColor Centre",
       ar: "الجبيل الرئيسي — العدد ومركز جوتن متعدد الألوان",
@@ -437,49 +435,20 @@ export const branches: Branch[] = [
       en: "Jubail Main — Hardware & Jotun",
       ar: "الجبيل الرئيسي — العدد وجوتن",
     },
-    street: { en: "Al-Jabal Street, Jubail", ar: "شارع الجبل، الجبيل" },
-    phone: "+966133620001",
-    wa: "966500000001",
-    mapUrl: "https://maps.google.com/?q=Al+Jabal+Street+Jubail+Saudi+Arabia",
-    img: "/images/jotun-pail.png",
-    aura: {
-      primary: "#009E8E",
-      secondary: "#33B5A7",
-      glowRgba: "rgba(0, 158, 142, 0.32)",
-      badgeBg: "#009E8E",
-      badgeInk: "#0A0A0A",
-      barColor: "#009E8E",
+    street: {
+      en: "PO Box 1461, Al-Jabal Street, Al-Jubail 35514",
+      ar: "ص.ب ١٤٦١، شارع الجبل، الجبيل ٣٥٥١٤",
     },
-    specs: [
-      {
-        label: { en: "Tinting Capacity", ar: "قدرة التلوين الفوري" },
-        value: 98,
-        note: { en: "MultiColor Pro", ar: "تلوين فوري" },
-      },
-      {
-        label: { en: "Stock Readiness", ar: "جاهزية المخزون" },
-        value: 96,
-        note: { en: "Same-Day Dispatch", ar: "توريد فوري" },
-      },
-      {
-        label: { en: "Hardware & PPE", ar: "العدد ومعدات السلامة" },
-        value: 95,
-        note: { en: "Full Contractor Kit", ar: "مستلزمات متكاملة" },
-      },
-    ],
+    phone: "+966133614748",
+    phoneDisplay: "+966-13-3614748 / 3623251",
+    wa: "966500000001",
+    mapUrl:
+      "https://maps.google.com/?q=Al+Jabal+Street+Al+Jubail+35514+Saudi+Arabia",
   },
   {
     id: "dammam-jotun",
-    slotCode: "02",
-    rosterTitle: { en: "DAMMAM BRANCH", ar: "فرع الدمام" },
-    rosterSubtitle: {
-      en: "Jotun Paints 1st Industrial City",
-      ar: "دهانات جوتن — المدينة الصناعية الأولى",
-    },
-    specialty: {
-      en: "JOTUN INDUSTRIAL • 1ST INDUSTRIAL CITY",
-      ar: "دهانات جوتن • المدينة الصناعية الأولى",
-    },
+    city: "dammam",
+    cityLabel: { en: "DAMMAM", ar: "الدمام" },
     name: {
       en: "Dammam Branch — Jotun Paints",
       ar: "فرع الدمام — دهانات جوتن",
@@ -489,51 +458,19 @@ export const branches: Branch[] = [
       ar: "فرع الدمام — دهانات جوتن",
     },
     street: {
-      en: "1st Industrial City, Dammam",
-      ar: "المدينة الصناعية الأولى، الدمام",
+      en: "Near Novotel Business Park, Opposite Starbucks, 1st Industrial City, Dammam",
+      ar: "بالقرب من نوفوتيل بزنس بارك، مقابل ستاربكس، المدينة الصناعية الأولى، الدمام",
     },
     phone: "+966138470002",
+    phoneDisplay: "+966-13-8470002",
     wa: "966500000002",
-    mapUrl: "https://maps.google.com/?q=1st+Industrial+City+Dammam+Saudi+Arabia",
-    img: "/images/jotun-fenomastic.png",
-    aura: {
-      primary: "#FACC15",
-      secondary: "#FDE047",
-      glowRgba: "rgba(250, 204, 21, 0.28)",
-      badgeBg: "#FACC15",
-      badgeInk: "#0A0A0A",
-      barColor: "#FACC15",
-    },
-    specs: [
-      {
-        label: { en: "Industrial Epoxy", ar: "إيبوكسي صناعي" },
-        value: 95,
-        note: { en: "ISO 12944 C5-M", ar: "مواصفة C5-M" },
-      },
-      {
-        label: { en: "Bulk Turnaround", ar: "توريد المشاريع الكبرى" },
-        value: 94,
-        note: { en: "1st Industrial Hub", ar: "دعم المصانع" },
-      },
-      {
-        label: { en: "Color Matching", ar: "مطابقة الألوان" },
-        value: 97,
-        note: { en: "RAL & Fenomastic", ar: "ألوان RAL وفينوماستيك" },
-      },
-    ],
+    mapUrl:
+      "https://maps.google.com/?q=Novotel+Business+Park+1st+Industrial+City+Dammam+Saudi+Arabia",
   },
   {
     id: "hempel-jubail",
-    slotCode: "03",
-    rosterTitle: { en: "HEMPEL BRANCH", ar: "فرع همبل" },
-    rosterSubtitle: {
-      en: "Jabal Hub Trading Co.",
-      ar: "شركة جبل هب للتجارة",
-    },
-    specialty: {
-      en: "HEMPEL MARINE • JABAL HUB TRADING CO.",
-      ar: "همبل البحرية • شركة جبل هب للتجارة",
-    },
+    city: "jubail",
+    cityLabel: { en: "AL-JUBAIL", ar: "الجبيل" },
     name: {
       en: "Hempel Paints Branch — Jabal Hub Trading Co.",
       ar: "فرع دهانات همبل — شركة جبل هب للتجارة",
@@ -544,81 +481,24 @@ export const branches: Branch[] = [
     },
     street: { en: "Al-Jabal Street, Jubail", ar: "شارع الجبل، الجبيل" },
     phone: "+966133620003",
+    phoneDisplay: "+966-13-3620003",
     wa: "966500000003",
     mapUrl: "https://maps.google.com/?q=Al+Jabal+Street+Jubail+Saudi+Arabia",
-    img: "/images/hempel-drum.png",
-    aura: {
-      primary: "#009E8E",
-      secondary: "#1C1C1C",
-      glowRgba: "rgba(0, 158, 142, 0.26)",
-      badgeBg: "#1C1C1C",
-      badgeInk: "#009E8E",
-      barColor: "#009E8E",
-    },
-    specs: [
-      {
-        label: { en: "Marine & Splash-Zone", ar: "حماية بحرية ومنصات" },
-        value: 99,
-        note: { en: "NORSOK M-501", ar: "معيار NORSOK" },
-      },
-      {
-        label: { en: "200L Drum Inventory", ar: "مخزون براميل ٢٠٠ لتر" },
-        value: 93,
-        note: { en: "Hempadur Stock", ar: "هيمبادور جاهز" },
-      },
-      {
-        label: { en: "Technical Counter", ar: "الدعم الفني المباشر" },
-        value: 95,
-        note: { en: "Offshore Spec", ar: "مواصفات بحرية" },
-      },
-    ],
   },
   {
     id: "sigma-ep",
-    slotCode: "04",
-    rosterTitle: { en: "SIGMA BRANCH", ar: "فرع سيجما" },
-    rosterSubtitle: {
-      en: "Eastern Province Industrial",
-      ar: "المنطقة الشرقية الصناعية",
-    },
-    specialty: {
-      en: "PPG / SIGMA • PETROCHEMICAL LININGS",
-      ar: "سيجما • بطانات البتروكيماويات",
-    },
+    city: "eastern",
+    cityLabel: { en: "EASTERN PROVINCE", ar: "المنطقة الشرقية" },
     name: { en: "Sigma Paints Branch", ar: "فرع دهانات سيجما" },
     compactName: { en: "Sigma Paints Branch", ar: "فرع دهانات سيجما" },
     street: {
-      en: "Eastern Province, KSA",
+      en: "Eastern Province, Saudi Arabia",
       ar: "المنطقة الشرقية، المملكة العربية السعودية",
     },
     phone: "+966133620004",
+    phoneDisplay: "+966-13-3620004",
     wa: "966500000004",
-    mapUrl: "https://maps.google.com/?q=Jubail+Eastern+Province+Saudi+Arabia",
-    img: "/images/sigma-strip.png",
-    aura: {
-      primary: "#FFFFFF",
-      secondary: "#FACC15",
-      glowRgba: "rgba(255, 255, 255, 0.22)",
-      badgeBg: "#FFFFFF",
-      badgeInk: "#0A0A0A",
-      barColor: "#FACC15",
-    },
-    specs: [
-      {
-        label: { en: "Tank Lining Grade", ar: "بطانات الخزانات" },
-        value: 97,
-        note: { en: "Chemical Resistant", ar: "مقاومة كيماوية" },
-      },
-      {
-        label: { en: "Heat Resistance", ar: "مقاومة الحرارة" },
-        value: 96,
-        note: { en: "Up to 600°C", ar: "حتى ٦٠٠°م" },
-      },
-      {
-        label: { en: "Plant Dispatch", ar: "توريد المصانع" },
-        value: 92,
-        note: { en: "Eastern Province", ar: "المنطقة الشرقية" },
-      },
-    ],
+    mapUrl:
+      "https://maps.google.com/?q=Jubail+Eastern+Province+Saudi+Arabia",
   },
 ];

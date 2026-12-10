@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>JCT — Phase 1 Live Architecture Preview</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --travertine: #e8e1d5;
+        --travertine-light: #efeae0;
+        --travertine-deep: #dcd3c4;
+        --charcoal: #181715;
+        --charcoal-muted: #5a554c;
+        --turquoise: #009e8e;
+        --turquoise-hover: #007d70;
+        --yellow: #facc15;
+        --hairline: rgba(24, 23, 21, 0.12);
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        min-height: 100%;
+        background-color: var(--travertine);
+        color: var(--charcoal);
+        font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      .page-shell {
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        padding: 16px 24px 20px;
+        gap: 16px;
+        background-image: radial-gradient(
+            circle at 12% 18%,
+            rgba(0, 158, 142, 0.08),
+            transparent 40%
+          ),
+          radial-gradient(
+            circle at 88% 82%,
+            rgba(250, 204, 21, 0.08),
+            transparent 42%
+          );
+      }
+
+      /* Top Control Bar */
+      .topbar {
+        max-width: 1480px;
+        width: 100%;
+        margin: 0 auto;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 12px 18px;
+        border-radius: 999px;
+        border: 1px solid var(--hairline);
+        background: rgba(239, 234, 224, 0.88);
+        backdrop-filter: blur(16px);
+        box-shadow: 0 14px 34px -22px rgba(24, 23, 21, 0.25);
+      }
+
+      .brand-group {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .brand-dot {
+        width: 10px;
+        height: 10px;
+        border-radius: 999px;
+        background: var(--turquoise);
+        box-shadow: 0 0 0 4px rgba(0, 158, 142, 0.16);
+        flex-shrink: 0;
+      }
+
+      .brand-title {
+        font-size: 14px;
+        font-weight: 800;
+        letter-spacing: -0.02em;
+      }
+
+      .brand-sub {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 10px;
+        font-weight: 600;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: var(--charcoal-muted);
+      }
+
+      .device-pills {
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        padding: 4px;
+        border-radius: 999px;
+        border: 1px solid var(--hairline);
+        background: rgba(232, 225, 213, 0.8);
+      }
+
+      .device-btn {
+        appearance: none;
+        border: 0;
+        background: transparent;
+        color: var(--charcoal-muted);
+        font-family: inherit;
+        font-size: 12px;
+        font-weight: 700;
+        padding: 7px 14px;
+        border-radius: 999px;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        transition: background-color 180ms ease, color 180ms ease, transform 180ms ease;
+      }
+
+      .device-btn:hover {
+        color: var(--charcoal);
+      }
+
+      .device-btn.active {
+        background: var(--turquoise);
+        color: #ffffff;
+        box-shadow: 0 8px 18px -8px rgba(0, 158, 142, 0.65);
+      }
+
+      .device-dim {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 10px;
+        opacity: 0.82;
+      }
+
+      .right-controls {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .rtl-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 7px 12px;
+        border-radius: 999px;
+        border: 1px solid rgba(0, 158, 142, 0.25);
+        background: rgba(0, 158, 142, 0.1);
+        color: var(--turquoise-hover);
+        font-size: 11px;
+        font-weight: 700;
+      }
+
+      .fullscreen-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 8px 16px;
+        border-radius: 999px;
+        background: var(--charcoal);
+        color: var(--travertine-light);
+        text-decoration: none;
+        font-size: 12px;
+        font-weight: 700;
+        transition: background-color 160ms ease, color 160ms ease;
+      }
+
+      .fullscreen-btn:hover {
+        background: var(--turquoise);
+        color: #ffffff;
+      }
+
+      /* Interactive Device Bezel Stage */
+      .stage-wrap {
+        flex: 1;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 460px;
+        overflow: hidden;
+        padding: 4px 0;
+      }
+
+      .bezel-scale-anchor {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: width 420ms cubic-bezier(0.22, 1, 0.36, 1),
+          height 420ms cubic-bezier(0.22, 1, 0.36, 1);
+      }
+
+      .device-bezel {
+        position: relative;
+        background: #181715;
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        box-shadow: 0 36px 90px -32px rgba(24, 23, 21, 0.55),
+          0 0 0 1px rgba(24, 23, 21, 0.2);
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+        transform-origin: center center;
+        transition: width 420ms cubic-bezier(0.22, 1, 0.36, 1),
+          height 420ms cubic-bezier(0.22, 1, 0.36, 1),
+          border-radius 420ms cubic-bezier(0.22, 1, 0.36, 1),
+          padding 420ms cubic-bezier(0.22, 1, 0.36, 1),
+          transform 320ms cubic-bezier(0.22, 1, 0.36, 1);
+      }
+
+      /* Device-specific bezel geometry */
+      .device-bezel[data-device="laptop"] {
+        border-radius: 20px;
+        padding: 0 10px 10px;
+      }
+
+      .device-bezel[data-device="tablet"] {
+        border-radius: 32px;
+        padding: 18px;
+      }
+
+      .device-bezel[data-device="phone"] {
+        border-radius: 44px;
+        padding: 14px;
+      }
+
+      .browser-chrome {
+        height: 40px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 10px;
+        color: #dcd3c4;
+        flex-shrink: 0;
+      }
+
+      .device-bezel[data-device="tablet"] .browser-chrome,
+      .device-bezel[data-device="phone"] .browser-chrome {
+        display: none;
+      }
+
+      .traffic-lights {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+      }
+
+      .tl-dot {
+        width: 10px;
+        height: 10px;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.2);
+      }
+
+      .url-bar {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 4px 14px;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.08);
+        font-family: "JetBrains Mono", monospace;
+        font-size: 11px;
+        color: #efeae0;
+      }
+
+      .url-dot {
+        width: 6px;
+        height: 6px;
+        border-radius: 999px;
+        background: var(--turquoise);
+      }
+
+      .dynamic-island {
+        display: none;
+        width: 96px;
+        height: 22px;
+        border-radius: 999px;
+        background: #0d0c0b;
+        position: absolute;
+        top: 22px;
+        left: 50%;
+        transform: translateX(-50%);
+        z-index: 10;
+        pointer-events: none;
+      }
+
+      .device-bezel[data-device="phone"] .dynamic-island {
+        display: block;
+      }
+
+      .viewport-screen {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        flex: 1;
+        overflow: hidden;
+        background: var(--travertine);
+        border-radius: 12px;
+      }
+
+      .device-bezel[data-device="tablet"] .viewport-screen {
+        border-radius: 18px;
+      }
+
+      .device-bezel[data-device="phone"] .viewport-screen {
+        border-radius: 32px;
+      }
+
+      .preview-iframe {
+        width: 100%;
+        height: 100%;
+        border: 0;
+        display: block;
+        background: var(--travertine);
+      }
+
+      /* Phase 1 Status Strip */
+      .status-strip {
+        max-width: 1480px;
+        width: 100%;
+        margin: 0 auto;
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 12px;
+      }
+
+      .status-card {
+        border-radius: 18px;
+        border: 1px solid var(--hairline);
+        background: rgba(239, 234, 224, 0.85);
+        padding: 12px 16px;
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+      }
+
+      .status-eyebrow {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 10px;
+        font-weight: 700;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+      }
+
+      .status-eyebrow.done {
+        color: var(--turquoise-hover);
+      }
+
+      .status-eyebrow.next {
+        color: var(--charcoal-muted);
+      }
+
+      .status-pills {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+      }
+
+      .status-pill {
+        font-size: 11px;
+        font-weight: 600;
+        padding: 4px 10px;
+        border-radius: 999px;
+        border: 1px solid var(--hairline);
+        background: var(--travertine);
+        color: var(--charcoal);
+      }
+
+      .status-pill.accent {
+        border-color: rgba(0, 158, 142, 0.3);
+        background: rgba(0, 158, 142, 0.12);
+        color: #0b4f48;
+      }
+
+      .status-pill.locked {
+        border-color: rgba(250, 204, 21, 0.45);
+        background: rgba(250, 204, 21, 0.18);
+        color: var(--charcoal);
+      }
+
+      @media (max-width: 1024px) {
+        .topbar {
+          border-radius: 22px;
+        }
+        .status-strip {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="page-shell">
+      <!-- Top Control Bar -->
+      <header class="topbar">
+        <div class="brand-group">
+          <span class="brand-dot" aria-hidden="true"></span>
+          <div>
+            <div class="brand-title">JCT — Phase 1 Live Architecture Preview</div>
+            <div class="brand-sub">Est. 1422 H • Eastern Province, KSA</div>
+          </div>
+        </div>
+
+        <div class="device-pills" role="tablist" aria-label="Preview viewport">
+          <button
+            type="button"
+            class="device-btn active"
+            data-target="laptop"
+            aria-selected="true"
+          >
+            <span>Laptop</span>
+            <span class="device-dim">1440×900</span>
+          </button>
+          <button
+            type="button"
+            class="device-btn"
+            data-target="tablet"
+            aria-selected="false"
+          >
+            <span>Tablet</span>
+            <span class="device-dim">834×1112</span>
+          </button>
+          <button
+            type="button"
+            class="device-btn"
+            data-target="phone"
+            aria-selected="false"
+          >
+            <span>Phone</span>
+            <span class="device-dim">390×844</span>
+          </button>
+        </div>
+
+        <div class="right-controls">
+          <span class="rtl-badge">
+            <span>Switch to Arabic (RTL) / English (LTR) inside navbar</span>
+          </span>
+          <a
+            id="open-fullscreen-link"
+            href="http://localhost:3000"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="fullscreen-btn"
+          >
+            <span>Open Fullscreen ↗</span>
+          </a>
+        </div>
+      </header>
+
+      <!-- Interactive Device Bezel Stage -->
+      <main class="stage-wrap" id="stage-wrap">
+        <div class="bezel-scale-anchor" id="scale-anchor">
+          <div class="device-bezel" id="device-bezel" data-device="laptop">
+            <div class="browser-chrome">
+              <div class="traffic-lights" aria-hidden="true">
+                <span class="tl-dot"></span>
+                <span class="tl-dot"></span>
+                <span class="tl-dot"></span>
+              </div>
+              <div class="url-bar">
+                <span class="url-dot"></span>
+                <span id="bezel-url-label">http://localhost:3000</span>
+              </div>
+              <span style="width: 42px"></span>
+            </div>
+
+            <div class="dynamic-island" aria-hidden="true"></div>
+
+            <div class="viewport-screen">
+              <iframe
+                id="preview-iframe"
+                class="preview-iframe"
+                title="JCT Phase 1 Live Architecture Preview"
+                src="http://localhost:3000"
+              ></iframe>
+            </div>
+          </div>
+        </div>
+      </main>
+
+      <!-- Phase 1 Status Strip -->
+      <section class="status-strip" aria-label="Phase 1 Delivery Status">
+        <div class="status-card">
+          <span class="status-eyebrow done">✓ Completed in Phase 1 — Core</span>
+          <div class="status-pills">
+            <span class="status-pill accent">Bilingual EN/AR Architecture</span>
+            <span class="status-pill accent">3D Liquid Paint & Hardware Hero</span>
+          </div>
+        </div>
+
+        <div class="status-card">
+          <span class="status-eyebrow done">✓ Completed in Phase 1 — Experience</span>
+          <div class="status-pills">
+            <span class="status-pill accent">Brand & Heritage Showcase</span>
+            <span class="status-pill accent">4-Branch 3D Diorama Map</span>
+          </div>
+        </div>
+
+        <div class="status-card">
+          <span class="status-eyebrow next">◆ Unlocked Upon Phase 1B Approval</span>
+          <div class="status-pills">
+            <span class="status-pill locked">Full 25+ Brand Catalog</span>
+            <span class="status-pill locked">Direct WhatsApp/Gmail Quotation Engine</span>
+            <span class="status-pill locked">Branch SEO Pages</span>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <script>
+      (function () {
+        const DEVICES = {
+          laptop: { width: 1440, height: 900, chromeH: 50, padW: 20 },
+          tablet: { width: 834, height: 1112, chromeH: 36, padW: 36 },
+          phone: { width: 390, height: 844, chromeH: 28, padW: 28 },
+        };
+
+        const params = new URLSearchParams(window.location.search);
+        const queryUrl = params.get("url");
+        const isLocalOrVercel =
+          window.location.protocol === "http:" ||
+          window.location.protocol === "https:";
+        const defaultTarget =
+          isLocalOrVercel && window.location.origin !== "null"
+            ? window.location.origin
+            : "http://localhost:3000";
+        const targetUrl = queryUrl || defaultTarget;
+
+        const iframe = document.getElementById("preview-iframe");
+        const urlLabel = document.getElementById("bezel-url-label");
+        const fullscreenLink = document.getElementById("open-fullscreen-link");
+        const bezel = document.getElementById("device-bezel");
+        const scaleAnchor = document.getElementById("scale-anchor");
+        const stageWrap = document.getElementById("stage-wrap");
+        const buttons = document.querySelectorAll(".device-btn");
+
+        iframe.src = targetUrl;
+        urlLabel.textContent = targetUrl;
+        fullscreenLink.href = targetUrl;
+
+        let activeDevice = "laptop";
+
+        function layoutBezel() {
+          const spec = DEVICES[activeDevice];
+          const outerW = spec.width + spec.padW;
+          const outerH = spec.height + spec.chromeH;
+
+          bezel.setAttribute("data-device", activeDevice);
+          bezel.style.width = outerW + "px";
+          bezel.style.height = outerH + "px";
+
+          const availW = Math.max(320, stageWrap.clientWidth - 24);
+          const availH = Math.max(360, stageWrap.clientHeight - 12);
+          const scale = Math.min(1, availW / outerW, availH / outerH);
+
+          bezel.style.transform = "scale(" + scale.toFixed(4) + ")";
+          scaleAnchor.style.width = Math.round(outerW * scale) + "px";
+          scaleAnchor.style.height = Math.round(outerH * scale) + "px";
+        }
+
+        buttons.forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            const target = btn.getAttribute("data-target");
+            if (!DEVICES[target]) return;
+            activeDevice = target;
+            buttons.forEach(function (b) {
+              const isSelected = b === btn;
+              b.classList.toggle("active", isSelected);
+              b.setAttribute("aria-selected", String(isSelected));
+            });
+            layoutBezel();
+          });
+        });
+
+        window.addEventListener("resize", layoutBezel);
+        layoutBezel();
+      })();
+    </script>
+  </body>
+</html>

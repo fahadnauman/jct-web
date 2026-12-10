@@ -1,85 +1,43 @@
 @import "tailwindcss";
 
 /* ------------------------------------------------------------------
-   JCT + Dynamic Brand Theme Variables (default: Jotun Turquoise)
+   JCT Warm Architectural Travertine Sand Design System
+   Canvas   : #E8E1D5 (subtle organic matte noise, zero pure white)
+   Ink      : #181715 Deep Charcoal
+   Accents  : #009E8E JCT Turquoise & #FACC15 Warm Industrial Yellow
 ------------------------------------------------------------------- */
-:root {
-  --theme-primary: #009e8e;
-  --theme-primary-hover: #007a6e;
-  --theme-on-primary: #0a0a0a;
-  --theme-accent: #facc15;
-  --theme-on-accent: #0a0a0a;
-  --theme-canvas: #f0faf8;
-  --theme-tint: #e6f7f5;
-  --theme-peek-bg: #009e8e;
-  --theme-peek-ink: #0a0a0a;
-  --theme-badge-bg: #facc15;
-  --theme-badge-ink: #0a0a0a;
-  --theme-logo-bg: #0a0a0a;
-  --theme-logo-ink: #009e8e;
-}
-
 @theme {
-  --color-brand: #009e8e;
-  --color-brand-hover: #007a6e;
-  --color-brand-tint: #e6f7f5;
+  --color-travertine: #e8e1d5;
+  --color-travertine-light: #efeae0;
+  --color-travertine-deep: #dcd3c4;
 
-  --color-accent: #facc15;
-  --color-accent-ink: #0a0a0a;
-  --color-secondary: #a04013;
+  --color-charcoal: #181715;
+  --color-charcoal-muted: #5a554d;
 
-  --color-theme-primary: var(--theme-primary);
-  --color-theme-primary-hover: var(--theme-primary-hover);
-  --color-theme-on-primary: var(--theme-on-primary);
-  --color-theme-accent: var(--theme-accent);
-  --color-theme-on-accent: var(--theme-on-accent);
-  --color-theme-canvas: var(--theme-canvas);
-  --color-theme-tint: var(--theme-tint);
+  --color-turquoise: #009e8e;
+  --color-turquoise-hover: #007a6e;
+  --color-industrial-yellow: #facc15;
+  --color-hairline: rgba(24, 23, 21, 0.12);
 
-  --color-canvas: #ffffff;
-  --color-card: #f4f6f6;
-  --color-surface-low: #f4f3f1;
-  --color-surface-container: #efeeec;
-  --color-ink: #0a0a0a;
-  --color-ink-muted: #404849;
-  --color-line: #bfc8c9;
-  --color-line-subtle: #e2e7e6;
-
-  --color-carbon: #0a0a0a;
-  --color-carbon-elevated: #1c1c1c;
-  --color-carbon-border: #2a2a2a;
-  --color-on-carbon-muted: #a3a3a3;
-
-  --color-studio-mint: #f0faf8;
-  --color-studio-ivory: #fefce8;
-  --color-studio-grey: #f4f6f6;
-  --color-studio-carbon: #0a0a0a;
-  --color-roller-canvas: #f7f5f0;
-
-  --color-whatsapp: #15803d;
-  --color-success-container: #dcfce7;
-  --color-on-success-container: #14532d;
-
-  --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
-  --font-arabic: var(--font-plex-arabic), var(--font-jakarta), sans-serif;
-  --font-mono: var(--font-space-mono), ui-monospace, monospace;
-
-  --ease-studio: cubic-bezier(0.22, 1, 0.36, 1);
+  --font-sans: var(--font-sans-editorial), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-serif-accent), Georgia, serif;
+  --font-mono: var(--font-mono-tech), ui-monospace, monospace;
+  --font-arabic: var(--font-arabic-plex), var(--font-sans-editorial), sans-serif;
 }
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 88px;
+  scroll-padding-top: 96px;
 }
 
 body {
-  background: var(--color-canvas);
-  color: var(--color-ink);
+  background-color: var(--color-travertine);
+  color: var(--color-charcoal);
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
 }
 
-/* Arabic typography when the page flips to RTL */
+/* Arabic RTL typography */
 html[dir="rtl"] body,
 html[dir="rtl"] h1,
 html[dir="rtl"] h2,
@@ -87,34 +45,25 @@ html[dir="rtl"] h3,
 html[dir="rtl"] p,
 html[dir="rtl"] span,
 html[dir="rtl"] button,
-html[dir="rtl"] a,
-html[dir="rtl"] input {
+html[dir="rtl"] a {
   font-family: var(--font-arabic);
 }
 html[dir="rtl"] .font-mono {
-  font-family: var(--font-space-mono), var(--font-plex-arabic), monospace;
+  font-family: var(--font-mono), var(--font-arabic), monospace;
+}
+html[dir="rtl"] .font-serif {
+  font-family: var(--font-arabic);
+  font-style: normal;
 }
 
 ::selection {
-  background: var(--theme-primary);
-  color: var(--theme-on-primary);
+  background-color: var(--color-turquoise);
+  color: var(--color-charcoal);
 }
 
-/* Soft elliptical studio drop shadows under 3D product renders */
-.studio-shadow {
-  background: radial-gradient(
-    ellipse at center,
-    rgba(10, 10, 10, 0.24) 0%,
-    rgba(10, 10, 10, 0.08) 46%,
-    rgba(10, 10, 10, 0) 72%
-  );
-}
-
-.studio-shadow-dark {
-  background: radial-gradient(
-    ellipse at center,
-    rgba(0, 158, 142, 0.28) 0%,
-    rgba(0, 158, 142, 0.06) 50%,
-    rgba(0, 0, 0, 0) 75%
-  );
+/* Subtle organic matte stone grain overlay */
+.travertine-noise {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");
+  opacity: 0.045;
+  mix-blend-mode: multiply;
 }

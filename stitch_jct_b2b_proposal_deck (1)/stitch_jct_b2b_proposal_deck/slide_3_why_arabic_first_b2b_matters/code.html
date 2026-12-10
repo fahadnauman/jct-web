@@ -1,0 +1,191 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=1280, initial-scale=1.0">
+  <title>Slide 3 — Old 2018 Site vs. New JCT Platform</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;500;600;700&amp;family=Playfair+Display:wght@600;700&amp;family=Spline+Sans+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 1280px;
+      height: 720px;
+      overflow: hidden;
+      background: #E8E1D5;
+      color: #181715;
+      font-family: 'Albert Sans', sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    .slide {
+      width: 1280px;
+      height: 720px;
+      padding: 48px 72px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .brand-mark { display: flex; align-items: center; gap: 16px; }
+    .logo-box {
+      background: #FAF8F5;
+      padding: 6px 12px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+    }
+    .logo-box img { height: 22px; width: auto; display: block; }
+    .slide-num {
+      font-family: 'Spline Sans Mono', monospace;
+      font-size: 13px;
+      font-weight: 600;
+      color: #009E8E;
+    }
+
+    h2 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 46px;
+      line-height: 1.1;
+      font-weight: 700;
+      color: #181715;
+    }
+
+    .columns {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 36px;
+      flex: 1;
+      margin-top: 32px;
+      margin-bottom: 12px;
+    }
+    .card {
+      background: #FAF8F5;
+      border-radius: 18px;
+      padding: 40px 44px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .card.new {
+      border: 2px solid #009E8E;
+    }
+    .card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 28px;
+    }
+    .card-head h3 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 28px;
+      font-weight: 700;
+      color: #181715;
+    }
+    .tag-old {
+      font-family: 'Spline Sans Mono', monospace;
+      font-size: 12px;
+      color: #5E5A52;
+      background: #E8E1D5;
+      padding: 6px 12px;
+      border-radius: 6px;
+      font-weight: 600;
+    }
+    .tag-new {
+      font-family: 'Spline Sans Mono', monospace;
+      font-size: 12px;
+      color: #FFFFFF;
+      background: #009E8E;
+      padding: 6px 12px;
+      border-radius: 6px;
+      font-weight: 600;
+    }
+    .list {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+      margin: auto 0;
+    }
+    .row {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      font-size: 21px;
+      font-weight: 500;
+      color: #181715;
+    }
+    .icon-x {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: #E8E1D5;
+      color: #5E5A52;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+    .icon-ok {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: #009E8E;
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+  </style>
+</head>
+<body>
+  <div class="slide">
+    <div class="top-bar">
+      <div class="brand-mark">
+        <div class="logo-box"><img src="https://lh3.googleusercontent.com/aida/ALJJyrDTlTvq7H7myD_suQeRMi51ijb0m75d-IAdfKQsapBrBlvNTGgoEcCM3ECaBEOZfAqHAkX3sTN-OpHP7EnjwWXrm8HSbDIHuwkP75bmrrq1P2RRh60Mb3pJwVJqzzW9U5JaukxVKHbCIuMWpwm_koc5E7HD5PZfUK7Yjx089QDG8U0QBs0BetDI3iIYaAh5SmQSjL7w-4lRX3TBBtMgAtE0NHa4hY_JNYYkVcPqYQ7qp_WporGJxaJPqqU" alt="JCT"></div>
+        <div class="logo-box"><img src="https://lh3.googleusercontent.com/aida/ALJJyrDZNbxziR6M7V0vmcQKystjTuVDUeoFK9eM3gihhOrAn7baHeLrosFoW8A-r35_hlapMVWBCuoN0oUaqy3wpTVW-gBS7lZv04KyuM9tip-XRoxf0pPKXPUUI3ZwUIcWWyu_L8YMoTKhtHn5fsZjU9XngryJg8lWyIp2_Xf22-h78Wyv8R_sc331HUbyhijTcpgQCylGJeWIKV33cp_e8zvWicqlbiy6We0BkVsFeFYqQR3C5AVTWuUQ6iaO" alt="Nauman Labs"></div>
+      </div>
+      <span class="slide-num">03 / 08</span>
+    </div>
+
+    <h2>Old 2018 Site vs. New JCT Platform</h2>
+
+    <div class="columns">
+      <div class="card">
+        <div class="card-head">
+          <h3>Current 2018 Website</h3>
+          <span class="tag-old">OLD</span>
+        </div>
+        <div class="list">
+          <div class="row"><span class="icon-x">✕</span><span>English-only pages</span></div>
+          <div class="row"><span class="icon-x">✕</span><span>Redirects buyers away to Jotun</span></div>
+          <div class="row"><span class="icon-x">✕</span><span>No online quote builder</span></div>
+          <div class="row"><span class="icon-x">✕</span><span>No branch-wise Google SEO</span></div>
+        </div>
+        <div></div>
+      </div>
+
+      <div class="card new">
+        <div class="card-head">
+          <h3>New JCT Platform</h3>
+          <span class="tag-new">NEW</span>
+        </div>
+        <div class="list">
+          <div class="row"><span class="icon-ok">✓</span><span>Full Arabic &amp; English website</span></div>
+          <div class="row"><span class="icon-ok">✓</span><span>All 25+ brands hosted on-site</span></div>
+          <div class="row"><span class="icon-ok">✓</span><span>1-click WhatsApp &amp; Gmail quote builder</span></div>
+          <div class="row"><span class="icon-ok">✓</span><span>4 branch pages built to rank #1</span></div>
+        </div>
+        <div></div>
+      </div>
+    </div>
+  </div>
+
+
+</body></html>

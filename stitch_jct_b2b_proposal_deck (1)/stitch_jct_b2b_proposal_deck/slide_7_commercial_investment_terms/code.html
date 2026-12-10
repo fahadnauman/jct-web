@@ -1,0 +1,193 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=1280, initial-scale=1.0">
+  <title>Slide 7 — Simple Pricing &amp; Terms</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;500;600;700&amp;family=Playfair+Display:wght@600;700&amp;family=Spline+Sans+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 1280px;
+      height: 720px;
+      overflow: hidden;
+      background: #E8E1D5;
+      color: #181715;
+      font-family: 'Albert Sans', sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    .slide {
+      width: 1280px;
+      height: 720px;
+      padding: 48px 72px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .brand-mark { display: flex; align-items: center; gap: 16px; }
+    .logo-box {
+      background: #FAF8F5;
+      padding: 6px 12px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+    }
+    .logo-box img { height: 22px; width: auto; display: block; }
+    .slide-num {
+      font-family: 'Spline Sans Mono', monospace;
+      font-size: 13px;
+      font-weight: 600;
+      color: #009E8E;
+    }
+
+    h2 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 46px;
+      line-height: 1.1;
+      font-weight: 700;
+      color: #181715;
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: 1fr 290px;
+      gap: 32px;
+      flex: 1;
+      margin-top: 28px;
+      margin-bottom: 8px;
+    }
+
+    .table-card {
+      background: #FAF8F5;
+      border-radius: 18px;
+      padding: 16px 36px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-evenly;
+    }
+    .t-row {
+      display: grid;
+      grid-template-columns: 1.5fr 0.7fr 1.1fr;
+      align-items: center;
+      gap: 20px;
+      padding: 20px 0;
+      border-bottom: 1px solid rgba(24, 23, 21, 0.08);
+    }
+    .t-row:last-child { border-bottom: none; }
+    .t-item {
+      font-size: 20px;
+      font-weight: 700;
+      color: #181715;
+      line-height: 1.3;
+    }
+    .t-price {
+      font-family: 'Spline Sans Mono', monospace;
+      font-size: 22px;
+      font-weight: 600;
+      color: #181715;
+    }
+    .t-price.teal { color: #009E8E; }
+    .t-note {
+      font-size: 16px;
+      color: #5E5A52;
+      line-height: 1.4;
+    }
+
+    .highlight-box {
+      background: #181715;
+      color: #FAF8F5;
+      border-radius: 18px;
+      padding: 36px 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border-top: 5px solid #009E8E;
+    }
+    .hb-k {
+      font-family: 'Spline Sans Mono', monospace;
+      font-size: 12px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #009E8E;
+      margin-bottom: 10px;
+    }
+    .hb-num {
+      font-family: 'Spline Sans Mono', monospace;
+      font-size: 38px;
+      font-weight: 600;
+      color: #FAF8F5;
+      margin-bottom: 12px;
+    }
+    .hb-desc {
+      font-size: 18px;
+      line-height: 1.45;
+      color: #D4CEC3;
+    }
+    .hb-foot {
+      border-top: 1px solid rgba(250, 248, 245, 0.14);
+      padding-top: 18px;
+      font-size: 16px;
+      color: #009E8E;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+  <div class="slide">
+    <div class="top-bar">
+      <div class="brand-mark">
+        <div class="logo-box"><img src="https://lh3.googleusercontent.com/aida/ALJJyrAvPkrAHXsWIKPrTo6iboZdbvDgv1XZU_pkYJnL_pzZodvw1zC7bSW-_wBfD8nicObslmrXgu0YZpL99V_YZCwFUsCDiAQ1TBY3BLEXVNNpFJosB61_YslZSuv1hlmUCxJkzpz-4AgXfF6aj_l20HMA4mU6-i7GuyWsDpOtNC9Ju7ec16G0i8JQo0SytqmnG4_aG__sm_4US8-8TMh0qAwlXioZx9IzzBHM6BLTCigr-wmHjK0EASnp9qw" alt="JCT"></div>
+        <div class="logo-box"><img src="https://lh3.googleusercontent.com/aida/ALJJyrBgHWSKfbr6DAexUfQ9wnjkxtk6wqmB1zSXd7bDOasJaDVyGiypPlhDo0QVJlg7ezp6e2AZO-8z_A_Vkr1O8Yg2DDWcAMK8u_-roxvcc0GNCHCYzFwR-Pm-gKhkoHXlaax_8dvGQEhFnSfjlM_Vx5zvgfjUCNpMRdVLPZIume-zXlBpmRdh3Tc-KdquPvjxjeg7GikhleXyPzVjd0TttPTLCswuakncMDUPV0OcWz7Gi-O-WJLnPhafecp5" alt="Nauman Labs"></div>
+      </div>
+      <span class="slide-num">07 / 08</span>
+    </div>
+
+    <h2>Simple Pricing &amp; Terms</h2>
+
+    <div class="layout">
+      <div class="table-card">
+        <div class="t-row">
+          <div class="t-item">Complete Website, Quote Engine &amp; Local SEO</div>
+          <div class="t-price">Rs 14000/-</div>
+          <div class="t-note">% Advance: RS 7000/-</div>
+        </div>
+
+        <div class="t-row">
+          <div class="t-item">Redesigned Company Profile &amp; Brochure</div>
+          <div class="t-price teal">FREE</div>
+          <div class="t-note">Included</div>
+        </div>
+
+        <div class="t-row">
+          <div class="t-item">Monthly Hosting, Updates &amp; Google SEO</div>
+          <div class="t-price">Rs 1500/ mo</div>
+          <div class="t-note">Starts 30 days after launch</div>
+        </div>
+
+        <div class="t-row">
+          <div class="t-item">QUOTATION BUILDER ENGINE </div>
+          <div class="t-price">RS 2000-/ </div>
+          <div class="t-note">updates charges extra  only if requested later</div>
+        </div>
+      </div>
+
+      <div class="highlight-box">
+        <div>
+          <div class="hb-k">To Start Today</div>
+          <div class="hb-num">RS<div> 16000/-</div></div>
+          <div class="hb-desc">50% advance starts your 3-week build immediately.</div>
+        </div>
+        <div class="hb-foot">
+          Balance 50% on launch
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+</body></html>

@@ -1,0 +1,301 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=1280, initial-scale=1.0">
+  <title>Slide 4 — Phase 1A Already Built</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;500;600;700&amp;family=Playfair+Display:wght@600;700&amp;family=Spline+Sans+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 1280px;
+      height: 720px;
+      overflow: hidden;
+      background: #E8E1D5;
+      color: #181715;
+      font-family: 'Albert Sans', sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    .slide {
+      width: 1280px;
+      height: 720px;
+      padding: 48px 72px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .brand-mark { display: flex; align-items: center; gap: 16px; }
+    .logo-box {
+      background: #FAF8F5;
+      padding: 6px 12px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+    }
+    .logo-box img { height: 22px; width: auto; display: block; }
+    .slide-num {
+      font-family: 'Spline Sans Mono', monospace;
+      font-size: 13px;
+      font-weight: 600;
+      color: #009E8E;
+    }
+
+    .title-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    h2 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 46px;
+      line-height: 1.1;
+      font-weight: 700;
+      color: #181715;
+    }
+    .free-pill {
+      font-family: 'Spline Sans Mono', monospace;
+      font-size: 13px;
+      font-weight: 600;
+      background: #009E8E;
+      color: #FFFFFF;
+      padding: 10px 20px;
+      border-radius: 99px;
+    }
+
+    .stage {
+      background: #FAF8F5;
+      border-radius: 20px;
+      padding: 32px 48px;
+      flex: 1;
+      margin: 24px 0;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      position: relative;
+    }
+
+    .laptop {
+      width: 640px;
+      height: 350px;
+      background: #181715;
+      border-radius: 14px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      margin-right: 120px;
+      box-shadow: 0 20px 44px rgba(24, 23, 21, 0.16);
+    }
+    .chrome {
+      height: 22px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 0 8px 6px;
+    }
+    .chrome span { width: 8px; height: 8px; border-radius: 50%; background: #45423C; }
+    .chrome span:nth-child(3) { background: #009E8E; }
+    .screen {
+      flex: 1;
+      background: #E8E1D5;
+      border-radius: 8px;
+      padding: 20px 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .s-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 700;
+      font-size: 15px;
+    }
+    .s-lang {
+      font-family: 'Spline Sans Mono', monospace;
+      font-size: 11px;
+      background: #FAF8F5;
+      padding: 4px 10px;
+      border-radius: 6px;
+    }
+    .s-hero {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 20px;
+      align-items: center;
+    }
+    .s-hero h4 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 24px;
+      line-height: 1.15;
+      margin-bottom: 10px;
+    }
+    .s-btn {
+      display: inline-block;
+      background: #009E8E;
+      color: #FFFFFF;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 8px 14px;
+      border-radius: 6px;
+    }
+    .s-map {
+      background: #181715;
+      border-radius: 10px;
+      padding: 12px;
+      height: 150px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      color: #FAF8F5;
+    }
+    .s-map-title {
+      font-family: 'Spline Sans Mono', monospace;
+      font-size: 10px;
+      color: #009E8E;
+    }
+
+    .tablet {
+      position: absolute;
+      right: 120px;
+      bottom: 32px;
+      width: 190px;
+      height: 250px;
+      background: #181715;
+      border-radius: 14px;
+      padding: 10px;
+      box-shadow: 0 20px 40px rgba(24, 23, 21, 0.22);
+    }
+    .t-screen {
+      width: 100%;
+      height: 100%;
+      background: #E8E1D5;
+      border-radius: 8px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .phone {
+      position: absolute;
+      right: 48px;
+      bottom: 32px;
+      width: 112px;
+      height: 205px;
+      background: #181715;
+      border: 2px solid #009E8E;
+      border-radius: 18px;
+      padding: 8px;
+      box-shadow: 0 20px 40px rgba(24, 23, 21, 0.28);
+    }
+    .p-screen {
+      width: 100%;
+      height: 100%;
+      background: #E8E1D5;
+      border-radius: 10px;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      text-align: center;
+    }
+
+    .badges-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+    .badge-card {
+      background: #FAF8F5;
+      border-radius: 12px;
+      padding: 18px 24px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      font-size: 19px;
+      font-weight: 600;
+      color: #181715;
+    }
+    .badge-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: #009E8E;
+      flex-shrink: 0;
+    }
+  </style>
+</head>
+<body>
+  <div class="slide">
+    <div class="top-bar">
+      <div class="brand-mark">
+        <div class="logo-box"><img src="https://lh3.googleusercontent.com/aida/ALJJyrDTlTvq7H7myD_suQeRMi51ijb0m75d-IAdfKQsapBrBlvNTGgoEcCM3ECaBEOZfAqHAkX3sTN-OpHP7EnjwWXrm8HSbDIHuwkP75bmrrq1P2RRh60Mb3pJwVJqzzW9U5JaukxVKHbCIuMWpwm_koc5E7HD5PZfUK7Yjx089QDG8U0QBs0BetDI3iIYaAh5SmQSjL7w-4lRX3TBBtMgAtE0NHa4hY_JNYYkVcPqYQ7qp_WporGJxaJPqqU" alt="JCT"></div>
+        <div class="logo-box"><img src="https://lh3.googleusercontent.com/aida/ALJJyrDZNbxziR6M7V0vmcQKystjTuVDUeoFK9eM3gihhOrAn7baHeLrosFoW8A-r35_hlapMVWBCuoN0oUaqy3wpTVW-gBS7lZv04KyuM9tip-XRoxf0pPKXPUUI3ZwUIcWWyu_L8YMoTKhtHn5fsZjU9XngryJg8lWyIp2_Xf22-h78Wyv8R_sc331HUbyhijTcpgQCylGJeWIKV33cp_e8zvWicqlbiy6We0BkVsFeFYqQR3C5AVTWuUQ6iaO" alt="Nauman Labs"></div>
+      </div>
+      <span class="slide-num">04 / 08</span>
+    </div>
+
+    <div class="title-row">
+      <h2>Phase 1A Already Built</h2>
+      <span class="free-pill">BUILT AT SAR 0 UPFRONT</span>
+    </div>
+
+    <div class="stage">
+      <div class="laptop">
+        <div class="chrome"><span></span><span></span><span></span></div>
+        <div class="screen">
+          <div class="s-nav">
+            <span>JCT · Est. 1422 H</span>
+            <span class="s-lang">EN / AR</span>
+          </div>
+          <div class="s-hero">
+            <div>
+              <h4>Modern B2B Paints &amp; Hardware</h4>
+              <span class="s-btn">Request Quote →</span>
+            </div>
+            <div class="s-map">
+              <div class="s-map-title">4-BRANCH CORRIDOR</div>
+              <svg viewBox="0 0 200 100" width="100%" height="100">
+                <path d="M 20 80 Q 90 55 180 20" stroke="#009E8E" stroke-width="3" fill="none"></path>
+                <circle cx="20" cy="80" r="6" fill="#009E8E"></circle>
+                <circle cx="72" cy="58" r="5" fill="#FAF8F5"></circle>
+                <circle cx="126" cy="40" r="5" fill="#FAF8F5"></circle>
+                <circle cx="180" cy="20" r="6" fill="#009E8E"></circle>
+              </svg>
+            </div>
+          </div>
+          <div style="font-size:12px;color:#5E5A52;font-weight:600;">Jubail · Dammam · 25+ Brands</div>
+        </div>
+      </div>
+
+      <div class="tablet">
+        <div class="t-screen">
+          <div style="font-weight:700;font-size:13px;">JCT</div>
+          <div style="font-family:&#39;Playfair Display&#39;,serif;font-size:16px;font-weight:700;line-height:1.2;">4 Branches Connected</div>
+          <div style="background:#009E8E;color:#FFF;font-size:11px;font-weight:700;padding:8px;border-radius:6px;text-align:center;">Get Quote</div>
+        </div>
+      </div>
+
+      <div class="phone">
+        <div class="p-screen">
+          <div style="font-weight:700;font-size:11px;">JCT</div>
+          <div style="font-size:12px;font-weight:700;">25+ Brands</div>
+          <div style="background:#009E8E;color:#FFF;font-size:10px;font-weight:700;padding:7px;border-radius:6px;">WhatsApp</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="badges-row">
+      <div class="badge-card"><span class="badge-dot"></span><span>New Architectural Design</span></div>
+      <div class="badge-card"><span class="badge-dot"></span><span>Arabic &amp; English Ready</span></div>
+      <div class="badge-card"><span class="badge-dot"></span><span>Interactive 4-Branch Map</span></div>
+    </div>
+  </div>
+
+
+</body></html>

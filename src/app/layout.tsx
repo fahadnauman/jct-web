@@ -1,32 +1,44 @@
 import type { Metadata } from "next";
-import { IBM_Plex_Sans_Arabic, Plus_Jakarta_Sans, Space_Mono } from "next/font/google";
-import { BrandThemeProvider } from "@/components/providers/BrandThemeProvider";
+import {
+  IBM_Plex_Sans_Arabic,
+  Instrument_Serif,
+  JetBrains_Mono,
+  Plus_Jakarta_Sans,
+} from "next/font/google";
 import { LanguageProvider } from "@/components/providers/LanguageProvider";
-import { RfqProvider } from "@/components/providers/RfqProvider";
+import { QuoteDrawerProvider } from "@/components/QuoteDrawer";
 import "./globals.css";
 
-const jakarta = Plus_Jakarta_Sans({
-  variable: "--font-jakarta",
+const plusJakarta = Plus_Jakarta_Sans({
+  variable: "--font-sans-editorial",
   subsets: ["latin"],
   weight: ["400", "500", "600", "700", "800"],
 });
 
-const plexArabic = IBM_Plex_Sans_Arabic({
-  variable: "--font-plex-arabic",
+const instrumentSerif = Instrument_Serif({
+  variable: "--font-serif-accent",
+  subsets: ["latin"],
+  weight: "400",
+  style: ["normal", "italic"],
+});
+
+const jetbrainsMono = JetBrains_Mono({
+  variable: "--font-mono-tech",
+  subsets: ["latin"],
+  weight: ["400", "500", "600"],
+});
+
+const ibmPlexArabic = IBM_Plex_Sans_Arabic({
+  variable: "--font-arabic-plex",
   subsets: ["arabic"],
   weight: ["400", "500", "600", "700"],
 });
 
-const spaceMono = Space_Mono({
-  variable: "--font-space-mono",
-  subsets: ["latin"],
-  weight: ["400", "700"],
-});
-
 export const metadata: Metadata = {
-  title: "JCT — Jubail Corporation Trading Co. | One Stop For All Your Construction Needs",
+  title:
+    "Jubail Corporation Trading Co. (JCT) | Est. 1422 H — Eastern Province, KSA",
   description:
-    "Authorized distributor of Jotun, Hempel, Sigma, waterproofing & construction chemicals and industrial hardware across Saudi Arabia's Eastern Province.",
+    "Premier construction hardware flagship and authorized coatings franchise (Jotun, Hempel, Sigma) in Saudi Arabia's Eastern Province since 1422 H.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
@@ -35,13 +47,16 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="en"
       dir="ltr"
       suppressHydrationWarning
-      className={`${jakarta.variable} ${plexArabic.variable} ${spaceMono.variable} h-full antialiased`}
+      className={`${plusJakarta.variable} ${instrumentSerif.variable} ${jetbrainsMono.variable} ${ibmPlexArabic.variable} h-full antialiased`}
     >
-      <body className="flex min-h-full flex-col bg-canvas text-ink">
+      <body className="relative flex min-h-full flex-col bg-travertine text-charcoal">
+        {/* Matte architectural stone noise layer */}
+        <div
+          aria-hidden
+          className="travertine-noise pointer-events-none fixed inset-0 z-50"
+        />
         <LanguageProvider>
-          <BrandThemeProvider>
-            <RfqProvider>{children}</RfqProvider>
-          </BrandThemeProvider>
+          <QuoteDrawerProvider>{children}</QuoteDrawerProvider>
         </LanguageProvider>
       </body>
     </html>
